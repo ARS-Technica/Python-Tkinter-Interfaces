@@ -497,7 +497,7 @@ def on_toast_enter(event: tk.Event, toast: dict) -> None:
 
 def on_toast_leave(event: tk.Event, toast: dict, manager_state: dict) -> None:
     """
-    Resumes auto-dismissal after an auto-dismissal pause once the mouse exits the toast.
+    Resumes the countdown progress bar from its exact paused position.
     """
     if toast["is_dismissing"]:
         return
@@ -505,13 +505,11 @@ def on_toast_leave(event: tk.Event, toast: dict, manager_state: dict) -> None:
     toast["is_hovered"] = False
     render_toast(toast)
 
-    # Restart the dismiss timer if a duration was configured
-    duration = toast["duration_ms"]
-
-    if duration > 0 and toast["dismiss_after_id"] is None:
-        toast["dismiss_after_id"] = toast["canvas"].after(
-            duration,
-            lambda: _expire_toast(toast, manager_state),
+    if toast["duration_ms"] > 0 and toast["remaining_ms"] > 0.0 and toast["countdown_after_id"] is None:
+        toast["last_tick_time"] = time.monotonic()
+        toast["countdown_after_id"] = toast["canvas"].after(
+            16,
+            lambda: _tick_toast_countdown(toast, manager_state),
         )
 
 
