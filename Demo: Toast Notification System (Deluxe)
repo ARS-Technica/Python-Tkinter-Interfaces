@@ -518,7 +518,11 @@ def _tick_toast_countdown(toast: dict, manager_state: dict) -> None:
     Updates remaining time at ~60 FPS, shrinks the bottom progress bar,
     and triggers dismissal once remaining_ms hits zero.
     """
-    pass
+    canvas: tk.Canvas = toast["canvas"]
+    toast["countdown_after_id"] = None
+
+    if toast["is_dismissing"] or toast["is_hovered"] or not canvas.winfo_exists():
+        return
 
 
 # APPLICATION CREATION --------------------------------------------------------
