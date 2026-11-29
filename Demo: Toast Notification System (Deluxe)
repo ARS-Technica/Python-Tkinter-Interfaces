@@ -462,7 +462,7 @@ def disappear_toast(toast: dict, manager_state: dict) -> None:
     """
     canvas = toast["canvas"]
 
-    for key in ("animation_after_id", "dismiss_after_id"):
+    for key in ("animation_after_id", "countdown_after_id"):
         cb_id = toast[key]
         if cb_id is not None:
             canvas.after_cancel(cb_id)
