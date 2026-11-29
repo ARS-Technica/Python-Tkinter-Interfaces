@@ -513,6 +513,14 @@ def on_toast_leave(event: tk.Event, toast: dict, manager_state: dict) -> None:
         )
 
 
+def _tick_toast_countdown(toast: dict, manager_state: dict) -> None:
+    """
+    Updates remaining time at ~60 FPS, shrinks the bottom progress bar,
+    and triggers dismissal once remaining_ms hits zero.
+    """
+    pass
+
+
 # APPLICATION CREATION --------------------------------------------------------
 def create_application() -> None:
     import ctypes
