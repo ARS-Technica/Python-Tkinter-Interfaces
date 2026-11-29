@@ -521,8 +521,14 @@ def _tick_toast_countdown(toast: dict, manager_state: dict) -> None:
     canvas: tk.Canvas = toast["canvas"]
     toast["countdown_after_id"] = None
 
-    if toast["is_dismissing"] or toast["is_hovered"] or not canvas.winfo_exists():
-        return
+    now = time.monotonic()
+    elapsed_ms = (now - toast["last_tick_time"]) * 1000.0
+
+    if toast["remaining_ms"] <= 0.0:
+        toast["progress"] = 0.0
+        render_toast(toast)
+        dismiss_toast(toast, manager_state)
+        return    
 
 
 # APPLICATION CREATION --------------------------------------------------------
