@@ -523,12 +523,23 @@ def _tick_toast_countdown(toast: dict, manager_state: dict) -> None:
 
     now = time.monotonic()
     elapsed_ms = (now - toast["last_tick_time"]) * 1000.0
+    toast["last_tick_time"] = now
+    toast["remaining_ms"] = max(0.0, toast["remaining_ms"] - elapsed_ms)
 
     if toast["remaining_ms"] <= 0.0:
         toast["progress"] = 0.0
         render_toast(toast)
         dismiss_toast(toast, manager_state)
-        return    
+    
+        return
+
+    toast["progress"] = toast["remaining_ms"] / toast["duration_ms"]
+    render_toast(toast)
+
+    toast["countdown_after_id"] = canvas.after(
+        16,
+        lambda: _tick_toast_countdown(toast, manager_state),
+    )
 
 
 # APPLICATION CREATION --------------------------------------------------------
