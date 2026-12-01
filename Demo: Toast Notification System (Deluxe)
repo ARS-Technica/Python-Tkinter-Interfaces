@@ -154,7 +154,19 @@ def _draw_toast_icon() -> None:
     )
 
     if toast_type == "info":
-
+        # Top dot of 'i'
+        dot_r = max(1, int(radius * 0.13))
+        dot_y = cy - int(radius * 0.42)
+        draw.ellipse(
+            [cx - dot_r, dot_y - dot_r, cx + dot_r, dot_y + dot_r],
+            fill=symbol_color,
+        )
+        # Vertical stem of 'i'
+        draw.line(
+            [(cx, cy - int(radius * 0.12)), (cx, cy + int(radius * 0.48))],
+            fill=symbol_color,
+            width=stroke,
+        )
     elif toast_type == "success":
 
     elif toast_type == "warning":
