@@ -144,9 +144,14 @@ def build_buttons(parent: tk.Misc, toast_mgr: dict) -> list[tk.Button]:
 
 def _draw_toast_icon() -> None:
     """
-    Draws a circular status badge and vector icon centered at (cx, cy).
+    Draws a circular status badge and vector icon in the toast's accent color 
+    centered at (cx, cy).
     """
-    pass
+    # 1. Outer circular badge
+    draw.ellipse(
+        [cx - radius, cy - radius, cx + radius, cy + radius],
+        fill=badge_color,
+    )
 
 
 # RENDERING PIPELINE ----------------------------------------------------------
