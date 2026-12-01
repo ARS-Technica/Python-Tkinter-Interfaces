@@ -142,6 +142,13 @@ def build_buttons(parent: tk.Misc, toast_mgr: dict) -> list[tk.Button]:
     return buttons
 
 
+def _draw_toast_icon() -> None:
+    """
+    Draws a circular status badge and vector icon centered at (cx, cy).
+    """
+    pass
+
+
 # RENDERING PIPELINE ----------------------------------------------------------
 def render_toast(toast: dict) -> None:
     """
