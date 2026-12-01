@@ -153,6 +153,14 @@ def _draw_toast_icon() -> None:
         fill=badge_color,
     )
 
+    if toast_type == "info":
+
+    elif toast_type == "success":
+
+    elif toast_type == "warning":
+
+    elif toast_type == "error":
+
 
 # RENDERING PIPELINE ----------------------------------------------------------
 def render_toast(toast: dict) -> None:
