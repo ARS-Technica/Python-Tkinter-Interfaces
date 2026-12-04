@@ -393,7 +393,7 @@ def dismiss_toast(toast: dict, manager_state: dict) -> None:
 
 def disappear_toast(toast: dict, manager_state: dict) -> None:
     """
-    Immediately destroys the toast and cancels all scheduled callbacks.
+    Immediately removes a toast without running its downward animation.
     """
     canvas = toast["canvas"]
 
@@ -545,27 +545,6 @@ def _expire_toast(toast: dict, manager_state: dict) -> None:
 
 
 # "DELUXE" TOAST ACTIONS ------------------------------------------------------
-def disappear_toast(toast: dict, manager_state: dict) -> None:
-    """
-    Immediately removes a toast without running its downward animation.
-    """
-    canvas = toast["canvas"]
-
-    for key in ("animation_after_id", "countdown_after_id"):
-        cb_id = toast[key]
-        if cb_id is not None:
-            canvas.after_cancel(cb_id)
-            toast[key] = None
-
-    if toast in manager_state["active_toasts"]:
-        manager_state["active_toasts"].remove(toast)
-
-    if canvas.winfo_exists():
-        canvas.destroy()
-
-    restack_active_toasts(manager_state)
-
-
 def on_toast_enter(event: tk.Event, toast: dict) -> None:
     """
     Pauses auto-dismissal while the user hovers over the toast
