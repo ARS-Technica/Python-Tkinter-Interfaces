@@ -143,6 +143,15 @@ def build_buttons(parent: tk.Misc, toast_mgr: dict) -> list[tk.Button]:
 
 
 # RENDERING PIPELINE ----------------------------------------------------------
+def _draw_icon_error(
+    draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int, color: str, stroke: int
+) -> None:
+    """Draws two crossed diagonal strokes for an 'X' error glyph."""
+    offset = int(r * 0.36)
+    draw.line([(cx - offset, cy - offset), (cx + offset, cy + offset)], fill=color, width=stroke)
+    draw.line([(cx - offset, cy + offset), (cx + offset, cy - offset)], fill=color, width=stroke)
+
+
 def _draw_icon_info(
     draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int, color: str, stroke: int
 ) -> None:
