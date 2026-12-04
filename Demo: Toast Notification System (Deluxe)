@@ -447,8 +447,9 @@ def show_toast(
     f_title = tkfont.Font(font=title_font)
     f_msg = tkfont.Font(font=msg_font)
 
+    # Dynamic measurement (account for icon width on the left)
     text_w = max(f_title.measure(title), f_msg.measure(message) if message else 0)
-    toast_w = max(260, text_w + 50)
+    toast_w = max(280, text_w + 76)
     toast_h = 58 if message else 40
 
     start_y = -toast_h - 10
@@ -468,14 +469,14 @@ def show_toast(
 
     if message:
         canvas.create_text(
-            18, 18,
+            44, 18,
             text=title,
             font=title_font,
             fill=theme["fg_title"],
             anchor="w",
         )
         canvas.create_text(
-            18, 38,
+            44, 38,
             text=message,
             font=msg_font,
             fill=theme["fg_msg"],
@@ -483,7 +484,7 @@ def show_toast(
         )
     else:
         canvas.create_text(
-            18, toast_h // 2,
+            44, toast_h // 2,
             text=title,
             font=title_font,
             fill=theme["fg_title"],
