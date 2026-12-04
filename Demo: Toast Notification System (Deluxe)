@@ -153,6 +153,18 @@ def _draw_icon_info(
     draw.line([(cx, cy - int(r * 0.12)), (cx, cy + int(r * 0.48))], fill=color, width=stroke)
 
 
+def _draw_icon_success(
+    draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int, color: str, stroke: int
+) -> None:
+    """Draws a two-segment checkmark glyph."""
+    pts = [
+        (cx - int(r * 0.44), cy + int(r * 0.04)),
+        (cx - int(r * 0.10), cy + int(r * 0.38)),
+        (cx + int(r * 0.48), cy - int(r * 0.34)),
+    ]
+    draw.line(pts, fill=color, width=stroke, joint="curve")
+
+
 def _draw_toast_icon(
     draw: ImageDraw.ImageDraw,
     toast_type: str,
