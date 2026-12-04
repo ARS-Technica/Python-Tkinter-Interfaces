@@ -142,6 +142,17 @@ def build_buttons(parent: tk.Misc, toast_mgr: dict) -> list[tk.Button]:
     return buttons
 
 
+# RENDERING PIPELINE ----------------------------------------------------------
+def _draw_icon_info(
+    draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int, color: str, stroke: int
+) -> None:
+    """Draws the dot and vertical stem for an 'i' info glyph."""
+    dot_r = max(1, int(r * 0.13))
+    dot_y = cy - int(r * 0.42)
+    draw.ellipse([cx - dot_r, dot_y - dot_r, cx + dot_r, dot_y + dot_r], fill=color)
+    draw.line([(cx, cy - int(r * 0.12)), (cx, cy + int(r * 0.48))], fill=color, width=stroke)
+
+
 def _draw_toast_icon(
     draw: ImageDraw.ImageDraw,
     toast_type: str,
@@ -216,7 +227,6 @@ def _draw_toast_icon(
         )
 
 
-# RENDERING PIPELINE ----------------------------------------------------------
 def render_toast(toast: dict) -> None:
     """
     Renders an anti-aliased rounded card with an accent status indicator
