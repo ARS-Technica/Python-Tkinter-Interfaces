@@ -194,6 +194,18 @@ def _draw_toast_icon() -> None:
         )
 
     elif toast_type == "error":
+        # Diagonal cross ('X')
+        offset = int(radius * 0.36)
+        draw.line(
+            [(cx - offset, cy - offset), (cx + offset, cy + offset)],
+            fill=symbol_color,
+            width=stroke,
+        )
+        draw.line(
+            [(cx - offset, cy + offset), (cx + offset, cy - offset)],
+            fill=symbol_color,
+            width=stroke,
+        )
 
 
 # RENDERING PIPELINE ----------------------------------------------------------
