@@ -142,7 +142,15 @@ def build_buttons(parent: tk.Misc, toast_mgr: dict) -> list[tk.Button]:
     return buttons
 
 
-def _draw_toast_icon() -> None:
+def _draw_toast_icon(
+    draw: ImageDraw.ImageDraw,
+    toast_type: str,
+    cx: int,
+    cy: int,
+    radius: int,
+    badge_color: str,
+    symbol_color: str = "#FFFFFF",
+) -> None:
     """
     Draws a circular status badge and vector icon in the toast's accent color 
     centered at (cx, cy).
@@ -500,6 +508,7 @@ def show_toast(
         "sw": toast_w * scale,
         "sh": toast_h * scale,
         "scale": scale,
+        "toast_type": toast_type,        
         "theme": theme,
         "duration_ms": duration_ms,
         "remaining_ms": float(duration_ms),
