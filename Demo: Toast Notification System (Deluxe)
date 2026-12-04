@@ -184,12 +184,28 @@ def _draw_icon_warning(
     draw.ellipse([cx - dot_r, dot_y - dot_r, cx + dot_r, dot_y + dot_r], fill=color)
 
 
-ICON_DRAWERS: dict[str, Callable[[ImageDraw.ImageDraw, int, int, int, str, int], None]] = {
-    "info": _draw_icon_info,
-    "success": _draw_icon_success,
-    "warning": _draw_icon_warning,
-    "error": _draw_icon_error,
-}
+def _draw_toast_icon(
+    draw: ImageDraw.ImageDraw,
+    toast_type: str,
+    cx: int,
+    cy: int,
+    radius: int,
+    badge_color: str,
+    symbol_color: str = "#FFFFFF",
+) -> None:
+    """
+    Draws a circular status badge and dispatches to the matching vector glyph drawer.
+    """
+    draw.ellipse(
+        [cx - radius, cy - radius, cx + radius, cy + radius],
+        fill=badge_color,
+    )
+
+    drawer = ICON_DRAWERS.get(toast_type)
+
+    if drawer is not None:
+        stroke = max(2, int(radius * 0.22))
+        drawer(draw, cx, cy, radius, symbol_color, stroke)
 
 
 def _draw_toast_icon(
