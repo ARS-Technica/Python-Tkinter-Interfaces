@@ -194,7 +194,7 @@ def _draw_toast_icon() -> None:
         )
 
     elif toast_type == "error":
-        # Diagonal cross ('X')
+        # Ex ('X')
         offset = int(radius * 0.36)
         draw.line(
             [(cx - offset, cy - offset), (cx + offset, cy + offset)],
@@ -236,7 +236,20 @@ def render_toast(toast: dict) -> None:
 
     # Left vertical accent bar
     bar_w = 4 * scale
-    card_draw.rectangle([0, 0, bar_w, sh], fill=toast["theme"]["accent"])    
+    card_draw.rectangle([0, 0, bar_w, sh], fill=toast["theme"]["accent"])   
+
+    # Vector status icon badge centered vertically at x = 24px
+    icon_cx = 24 * scale
+    icon_cy = sh // 2
+    icon_radius = 10 * scale
+    _draw_toast_icon(
+        draw=card_draw,
+        toast_type=toast["toast_type"],
+        cx=icon_cx,
+        cy=icon_cy,
+        radius=icon_radius,
+        badge_color=toast["theme"]["accent"],
+    )
 
     # Bottom countdown progress bar
     progress = toast["progress"]
