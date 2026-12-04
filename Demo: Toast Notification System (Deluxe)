@@ -165,6 +165,16 @@ def _draw_icon_success(
     draw.line(pts, fill=color, width=stroke, joint="curve")
 
 
+def _draw_icon_warning(
+    draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int, color: str, stroke: int
+) -> None:
+    """Draws the vertical bar and bottom dot for an '!' warning glyph."""
+    draw.line([(cx, cy - int(r * 0.46)), (cx, cy + int(r * 0.14))], fill=color, width=stroke)
+    dot_r = max(1, int(r * 0.13))
+    dot_y = cy + int(r * 0.44)
+    draw.ellipse([cx - dot_r, dot_y - dot_r, cx + dot_r, dot_y + dot_r], fill=color)
+
+
 def _draw_toast_icon(
     draw: ImageDraw.ImageDraw,
     toast_type: str,
