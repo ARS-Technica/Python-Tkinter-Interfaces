@@ -643,6 +643,15 @@ def _create_toast_canvas():
     Measures text bounds, constructs the backing canvas, and places text items.
     Returns (canvas, canvas_img_id, toast_w, toast_h).
     """
+    title_font = ("Segoe UI", 10, "bold")
+    msg_font = ("Segoe UI", 9)
+    f_title = tkfont.Font(font=title_font)
+    f_msg = tkfont.Font(font=msg_font)
+
+    text_w = max(f_title.measure(title), f_msg.measure(message) if message else 0)
+    toast_w = max(280, text_w + 76)
+    toast_h = 58 if message else 40
+
     canvas = tk.Canvas(
         root,
         width=toast_w,
