@@ -638,6 +638,13 @@ def create_toast_manager(
     }
 
 
+def _create_toast_canvas():
+    """
+    Measures text bounds, constructs the backing canvas, and places text items.
+    Returns (canvas, canvas_img_id, toast_w, toast_h).
+    """
+    pass
+
 def create_application() -> None:
     import ctypes
     try:
