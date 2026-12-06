@@ -392,7 +392,6 @@ def dismiss_toast(toast: dict, manager_state: dict) -> None:
         toast["countdown_after_id"] = None
 
     toast["is_dismissing"] = True
-
     animate_toast_down(toast, manager_state)
 
 
@@ -619,6 +618,26 @@ def _tick_toast_countdown(toast: dict, manager_state: dict) -> None:
 
 
 # APPLICATION CREATION --------------------------------------------------------
+def create_toast_manager(
+    root: tk.Misc,
+    position: Literal["bottom-center", "top-right"] = "bottom-center",
+    margin_x: int = 24,
+    margin_y: int = 24,
+    scale: int = 4,
+) -> dict:
+    """
+    Initializes a centralized manager dictionary for tracking notification stacks.
+    """
+    return {
+        "root": root,
+        "position": position,
+        "margin_x": margin_x,
+        "margin_y": margin_y,
+        "scale": scale,
+        "active_toasts": [],
+    }
+
+
 def create_application() -> None:
     import ctypes
     try:
