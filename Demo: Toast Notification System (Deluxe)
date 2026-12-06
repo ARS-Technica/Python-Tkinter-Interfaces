@@ -229,13 +229,17 @@ def _draw_toast_icon(
     Draws a circular status badge and vector icon in the toast's accent color 
     centered at (cx, cy).
     """
-    # 1. Outer circular badge
+    # 1. Outer circular badge    
     draw.ellipse(
         [cx - radius, cy - radius, cx + radius, cy + radius],
         fill=badge_color,
     )
 
     drawer = ICON_DRAWERS.get(toast_type)
+
+    if drawer is not None:
+        stroke = max(2, int(radius * 0.22))
+        drawer(draw, cx, cy, radius, symbol_color, stroke)
 
 
 def render_toast(toast: dict) -> None:
