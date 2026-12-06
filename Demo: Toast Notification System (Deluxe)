@@ -146,7 +146,9 @@ def build_buttons(parent: tk.Misc, toast_mgr: dict) -> list[tk.Button]:
 def _draw_icon_error(
     draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int, color: str, stroke: int
 ) -> None:
-    """Draws two crossed diagonal strokes for an 'X' error glyph."""
+    """
+    Draws two crossed diagonal strokes for an 'X' error glyph.
+    """
     offset = int(r * 0.36)
     draw.line([(cx - offset, cy - offset), (cx + offset, cy + offset)], fill=color, width=stroke)
     draw.line([(cx - offset, cy + offset), (cx + offset, cy - offset)], fill=color, width=stroke)
@@ -155,7 +157,9 @@ def _draw_icon_error(
 def _draw_icon_info(
     draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int, color: str, stroke: int
 ) -> None:
-    """Draws the dot and vertical stem for an 'i' info glyph."""
+    """
+    Draws the dot and vertical stem for an 'i' info glyph.
+    """
     dot_r = max(1, int(r * 0.13))
     dot_y = cy - int(r * 0.42)
     draw.ellipse([cx - dot_r, dot_y - dot_r, cx + dot_r, dot_y + dot_r], fill=color)
@@ -165,7 +169,9 @@ def _draw_icon_info(
 def _draw_icon_success(
     draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int, color: str, stroke: int
 ) -> None:
-    """Draws a two-segment checkmark glyph."""
+    """
+    Draws a two-segment checkmark glyph.
+    """
     pts = [
         (cx - int(r * 0.44), cy + int(r * 0.04)),
         (cx - int(r * 0.10), cy + int(r * 0.38)),
@@ -177,35 +183,13 @@ def _draw_icon_success(
 def _draw_icon_warning(
     draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int, color: str, stroke: int
 ) -> None:
-    """Draws the vertical bar and bottom dot for an '!' warning glyph."""
+    """
+    Draws the vertical bar and bottom dot for an '!' warning glyph.
+    """
     draw.line([(cx, cy - int(r * 0.46)), (cx, cy + int(r * 0.14))], fill=color, width=stroke)
     dot_r = max(1, int(r * 0.13))
     dot_y = cy + int(r * 0.44)
     draw.ellipse([cx - dot_r, dot_y - dot_r, cx + dot_r, dot_y + dot_r], fill=color)
-
-
-def _draw_toast_icon(
-    draw: ImageDraw.ImageDraw,
-    toast_type: str,
-    cx: int,
-    cy: int,
-    radius: int,
-    badge_color: str,
-    symbol_color: str = "#FFFFFF",
-) -> None:
-    """
-    Draws a circular status badge and dispatches to the matching vector glyph drawer.
-    """
-    draw.ellipse(
-        [cx - radius, cy - radius, cx + radius, cy + radius],
-        fill=badge_color,
-    )
-
-    drawer = ICON_DRAWERS.get(toast_type)
-
-    if drawer is not None:
-        stroke = max(2, int(radius * 0.22))
-        drawer(draw, cx, cy, radius, symbol_color, stroke)
 
 
 ICON_DRAWERS: dict[str, Callable[[ImageDraw.ImageDraw, int, int, int, str, int], None]] = {
@@ -254,6 +238,7 @@ def render_toast(toast: dict) -> None:
     sw, sh = toast["sw"], toast["sh"]
     scale = toast["scale"]
     corner_radius = 8 * scale
+    theme = toast["theme"]
 
     # Subtle surface lift when hovered
     card_bg = toast["theme"].get("bg_hover", "#323234") if toast["is_hovered"] else toast["theme"]["bg"]
