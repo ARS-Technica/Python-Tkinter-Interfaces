@@ -241,7 +241,7 @@ def render_toast(toast: dict) -> None:
     theme = toast["theme"]
 
     # Subtle surface lift when hovered
-    card_bg = toast["theme"].get("bg_hover", "#323234") if toast["is_hovered"] else toast["theme"]["bg"]
+    card_bg = theme.get("bg_hover", "#323234") if toast["is_hovered"] else theme["bg"]
 
     # 1. Base transparent image + rounded card mask
     img = Image.new("RGBA", (sw, sh), parent_bg)
@@ -254,30 +254,25 @@ def render_toast(toast: dict) -> None:
 
     # Left vertical accent bar
     bar_w = 4 * scale
-    card_draw.rectangle([0, 0, bar_w, sh], fill=toast["theme"]["accent"])   
+    card_draw.rectangle([0, 0, bar_w, sh], fill=theme["accent"])  
 
-    # Vector status icon badge centered vertically at x = 24px
-    icon_cx = 24 * scale
-    icon_cy = sh // 2
-    icon_radius = 10 * scale
     _draw_toast_icon(
         draw=card_draw,
         toast_type=toast["toast_type"],
-        cx=icon_cx,
-        cy=icon_cy,
-        radius=icon_radius,
-        badge_color=toast["theme"]["accent"],
+        cx=24 * scale,
+        cy=sh // 2,
+        radius=10 * scale,
+        badge_color=theme["accent"],
+        symbol_color=theme.get("icon_fg", "#FFFFFF"),
     )
 
     # Bottom countdown progress bar
     progress = toast["progress"]
+
     if toast["duration_ms"] > 0 and progress > 0.0:
         prog_h = 3 * scale
         prog_w = int(sw * progress)
-        card_draw.rectangle(
-            [0, sh - prog_h, prog_w, sh],
-            fill=toast["theme"]["accent"],
-        )
+        card_draw.rectangle([0, sh - prog_h, prog_w, sh], fill=theme["accent"])
 
     # 3. Paste card layer onto background using the rounded mask
     img.paste(card_layer, (0, 0), mask)
