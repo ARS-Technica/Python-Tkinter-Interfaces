@@ -675,7 +675,36 @@ def _create_toast_canvas(
         canvas.create_text(44, toast_h // 2, text=title, font=title_font, fill=theme["fg_title"], anchor="w")
 
     return canvas, canvas_img_id, toast_w, toast_h
-    
+
+
+def show_toast() -> None:
+    """
+    Spawns an anti-aliased floating toast and queues its entrance animation.
+    """
+    toast = {
+        "canvas": canvas,
+        "canvas_img_id": canvas_img_id,
+        "img_ref": None,
+        "w": toast_w,
+        "h": toast_h,
+        "sw": toast_w * scale,
+        "sh": toast_h * scale,
+        "scale": scale,
+        "toast_type": toast_type,
+        "theme": theme,
+        "duration_ms": duration_ms,
+        "remaining_ms": float(duration_ms),
+        "progress": 1.0 if duration_ms > 0 else 0.0,
+        "last_tick_time": time.monotonic(),
+        "is_hovered": False,
+        "current_y_offset": start_y,
+        "target_y_offset": start_y,
+        "is_dismissing": False,
+        "is_placed": False,
+        "animation_after_id": None,
+        "countdown_after_id": None,
+    }
+
 
 def create_application() -> None:
     import ctypes
