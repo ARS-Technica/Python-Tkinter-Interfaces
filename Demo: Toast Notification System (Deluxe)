@@ -643,7 +643,23 @@ def _create_toast_canvas():
     Measures text bounds, constructs the backing canvas, and places text items.
     Returns (canvas, canvas_img_id, toast_w, toast_h).
     """
-    pass
+    canvas = tk.Canvas(
+        root,
+        width=toast_w,
+        height=toast_h,
+        bg=root.cget("bg"),
+        highlightthickness=0,
+        borderwidth=0,
+        cursor="hand2",
+    )
+    canvas_img_id = canvas.create_image(0, 0, anchor="nw")
+
+    if message:
+        canvas.create_text(44, 18, text=title, font=title_font, fill=theme["fg_title"], anchor="w")
+        canvas.create_text(44, 38, text=message, font=msg_font, fill=theme["fg_msg"], anchor="w")
+    else:
+        canvas.create_text(44, toast_h // 2, text=title, font=title_font, fill=theme["fg_title"], anchor="w")
+
 
 def create_application() -> None:
     import ctypes
