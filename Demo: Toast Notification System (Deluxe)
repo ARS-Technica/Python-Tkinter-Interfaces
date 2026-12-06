@@ -235,59 +235,7 @@ def _draw_toast_icon(
         fill=badge_color,
     )
 
-    stroke = max(2, int(radius * 0.22))
-
-    if toast_type == "info":
-        # Top dot of 'i'
-        dot_r = max(1, int(radius * 0.13))
-        dot_y = cy - int(radius * 0.42)
-        draw.ellipse(
-            [cx - dot_r, dot_y - dot_r, cx + dot_r, dot_y + dot_r],
-            fill=symbol_color,
-        )
-    
-        # Vertical stem of 'i'
-        draw.line(
-            [(cx, cy - int(radius * 0.12)), (cx, cy + int(radius * 0.48))],
-            fill=symbol_color,
-            width=stroke,
-        )
-
-    elif toast_type == "success":
-        # Two-segment checkmark
-        p1 = (cx - int(radius * 0.44), cy + int(radius * 0.04))
-        p2 = (cx - int(radius * 0.10), cy + int(radius * 0.38))
-        p3 = (cx + int(radius * 0.48), cy - int(radius * 0.34))
-        draw.line([p1, p2, p3], fill=symbol_color, width=stroke, joint="curve")
-
-    elif toast_type == "warning":
-        # Vertical bar of '!'
-        draw.line(
-            [(cx, cy - int(radius * 0.46)), (cx, cy + int(radius * 0.14))],
-            fill=symbol_color,
-            width=stroke,
-        )
-        # Bottom dot of '!'
-        dot_r = max(1, int(radius * 0.13))
-        dot_y = cy + int(radius * 0.44)
-        draw.ellipse(
-            [cx - dot_r, dot_y - dot_r, cx + dot_r, dot_y + dot_r],
-            fill=symbol_color,
-        )
-
-    elif toast_type == "error":
-        # Ex ('X')
-        offset = int(radius * 0.36)
-        draw.line(
-            [(cx - offset, cy - offset), (cx + offset, cy + offset)],
-            fill=symbol_color,
-            width=stroke,
-        )
-        draw.line(
-            [(cx - offset, cy + offset), (cx + offset, cy - offset)],
-            fill=symbol_color,
-            width=stroke,
-        )
+    drawer = ICON_DRAWERS.get(toast_type)
 
 
 def render_toast(toast: dict) -> None:
