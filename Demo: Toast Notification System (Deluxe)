@@ -208,6 +208,14 @@ def _draw_toast_icon(
         drawer(draw, cx, cy, radius, symbol_color, stroke)
 
 
+ICON_DRAWERS: dict[str, Callable[[ImageDraw.ImageDraw, int, int, int, str, int], None]] = {
+    "error": _draw_icon_error,
+    "info": _draw_icon_info,
+    "success": _draw_icon_success,
+    "warning": _draw_icon_warning,
+}
+
+
 def _draw_toast_icon(
     draw: ImageDraw.ImageDraw,
     toast_type: str,
