@@ -677,7 +677,13 @@ def _create_toast_canvas(
     return canvas, canvas_img_id, toast_w, toast_h
 
 
-def show_toast() -> None:
+def show_toast(
+    manager_state: dict,
+    title: str,
+    message: str = "",
+    toast_type: Literal["info", "success", "warning", "error"] = "info",
+    duration_ms: int = 3500,
+) -> None:
     """
     Spawns an anti-aliased floating toast and queues its entrance animation.
     """
