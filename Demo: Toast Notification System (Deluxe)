@@ -681,6 +681,9 @@ def show_toast() -> None:
     """
     Spawns an anti-aliased floating toast and queues its entrance animation.
     """
+    for existing_toast in manager_state["active_toasts"][:]:
+        disappear_toast(existing_toast, manager_state)
+
     toast = {
         "canvas": canvas,
         "canvas_img_id": canvas_img_id,
