@@ -681,6 +681,9 @@ def show_toast() -> None:
     """
     Spawns an anti-aliased floating toast and queues its entrance animation.
     """
+    scale = manager_state["scale"]
+    theme = TOAST_THEMES.get(toast_type, TOAST_THEMES["info"])
+
     for existing_toast in manager_state["active_toasts"][:]:
         disappear_toast(existing_toast, manager_state)
 
@@ -707,6 +710,12 @@ def show_toast() -> None:
         "animation_after_id": None,
         "countdown_after_id": None,
     }
+
+    if duration_ms > 0:
+        toast["countdown_after_id"] = canvas.after(
+            16,
+            lambda: _tick_toast_countdown(toast, manager_state),
+        )
 
 
 def create_application() -> None:
