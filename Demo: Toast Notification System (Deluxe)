@@ -687,6 +687,11 @@ def show_toast() -> None:
     for existing_toast in manager_state["active_toasts"][:]:
         disappear_toast(existing_toast, manager_state)
 
+    canvas, canvas_img_id, toast_w, toast_h = _create_toast_canvas(
+        manager_state["root"], title, message, theme
+    )
+    start_y = -toast_h - 10
+
     toast = {
         "canvas": canvas,
         "canvas_img_id": canvas_img_id,
@@ -712,6 +717,10 @@ def show_toast() -> None:
     }
 
     render_toast(toast)
+
+    manager_state["active_toasts"].insert(0, toast)
+    restack_active_toasts(manager_state)
+    animate_toast_up(toast, manager_state)
 
     if duration_ms > 0:
         toast["countdown_after_id"] = canvas.after(
