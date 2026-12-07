@@ -711,6 +711,8 @@ def show_toast() -> None:
         "countdown_after_id": None,
     }
 
+    render_toast(toast)
+
     if duration_ms > 0:
         toast["countdown_after_id"] = canvas.after(
             16,
