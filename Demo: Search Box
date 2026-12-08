@@ -50,3 +50,16 @@ SAMPLE_TAGS = [
 ]
 
 
+
+
+
+
+
+
+
+# LAUNCH APPLICATION ----------------------------------------------------------
+if __name__ == "__main__":
+    create_application()
+
+
+
