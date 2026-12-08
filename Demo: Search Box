@@ -10,6 +10,10 @@ would use an MySQL database for more robut results.
 """
 
 
+# Imports
+import tkinter as tk
+
+
 # Sample Data
 
 SAMPLE_TAGS = [
