@@ -53,7 +53,9 @@ SAMPLE_TAGS = [
 
 
 
-
+# APPLICATION CREATION --------------------------------------------------------
+def create_application() -> None:
+    pass
 
 
 
