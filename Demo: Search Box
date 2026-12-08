@@ -1,6 +1,11 @@
 """
 Demo: Search Box
 Created: December 06, 2026
-"""
 
+Description:
+A simple rounded search box for Tkinter applications.  This basic version 
+features a basic keyboard-navigable floating autocomplete dropdown.  Here, the 
+auto-complete results are based on an array.  Ideally, a more complete version 
+would use an MySQL database for more robut results. 
+"""
 
