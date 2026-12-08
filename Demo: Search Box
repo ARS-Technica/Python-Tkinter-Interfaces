@@ -49,14 +49,32 @@ SAMPLE_TAGS = [
     "Zig"
 ]
 
+# RENDERING PIPELINE ----------------------------------------------------------
+def render_search_box() -> None:
+    pass
+
+# AUTOCOMPLETE MANAGEMENT -----------------------------------------------------
+def hide_autocomplete_results() -> None:
+    pass
 
 
+def show_autocomplete_results() -> None:
+    pass
+
+
+# EVENT & KEYBOARD ROUTING ----------------------------------------------------
+def focus() -> None:
+    pass
+
+
+# CREATE WIDGETS --------------------------------------------------------------
+def create_search_box() -> None:
+    pass
 
 
 # APPLICATION CREATION --------------------------------------------------------
 def create_application() -> None:
     pass
-
 
 
 # LAUNCH APPLICATION ----------------------------------------------------------
