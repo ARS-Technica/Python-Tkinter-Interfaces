@@ -9,3 +9,40 @@ auto-complete results are based on an array.  Ideally, a more complete version
 would use an MySQL database for more robut results. 
 """
 
+
+# Sample Data
+
+SAMPLE_TAGS = [
+    "Assembly",
+    "Bash",
+    "C",
+    "C#",
+    "C++",
+    "Clojure",
+    "COBOL",
+    "Dart",
+    "Elixir",
+    "F#",
+    "Go",
+    "Haskell",
+    "Java",
+    "JavaScript",
+    "Kotlin",
+    "Lua",
+    "MATLAB",
+    "Objective-C",
+    "Perl",
+    "PHP",
+    "PowerShell",
+    "Python",
+    "R",
+    "Ruby",
+    "Rust",
+    "Scala",
+    "SQL",
+    "Swift",
+    "TypeScript",
+    "Zig"
+]
+
+
