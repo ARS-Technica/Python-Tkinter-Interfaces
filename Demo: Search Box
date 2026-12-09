@@ -67,6 +67,10 @@ def focus() -> None:
     pass
 
 
+def on_focus() -> None:
+    pass
+
+
 # CREATE WIDGETS --------------------------------------------------------------
 def create_search_box() -> None:
     pass
