@@ -51,10 +51,21 @@ SAMPLE_TAGS = [
 
 # RENDERING PIPELINE ----------------------------------------------------------
 def render_search_box() -> None:
+    """
+    Renders an anti-aliased rounded pill container that shifts color when the 
+    inner Entry gains or loses keyboard focus.
+    """
     pass
 
 # AUTOCOMPLETE MANAGEMENT -----------------------------------------------------
+def apply_suggestion() -> None:
+    pass
+
+
 def hide_autocomplete_results() -> None:
+    """
+    Destroys the floating suggestion popup if open.
+    """
     pass
 
 
