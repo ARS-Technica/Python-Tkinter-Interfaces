@@ -114,8 +114,23 @@ def create_search_box() -> None:
     """
     Constructs an anti-aliased rounded search input with live autocomplete.
     """
+    # Inherit the parent's background color
+
+    # Create canvas for the anti-aliased pill image and embeds the Entry widget
+
+    # Borderless Entry widget positioned inside the rounded pill
+
+    # Centralized style dictionary
+
+    # Draw the initial idle state of the pill
     pass
 
+
+def keybindings() -> None:
+    """
+    Bind edits, focus shifts, keyboard navigation, and canvas clicks
+    """
+    pass
 
 # APPLICATION CREATION --------------------------------------------------------
 def create_application() -> None:
