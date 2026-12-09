@@ -89,6 +89,16 @@ def on_focus_in() -> None:
 
 
 def on_focus_out() -> None:
+    """
+    Delay popup close slightly so a Listbox click event registers first
+    """
+    pass
+
+
+def on_key_navigate() -> None:
+    """
+    Handles Up, Down, Return, and Escape while focus remains in the Entry.
+    """
     pass
 
 
