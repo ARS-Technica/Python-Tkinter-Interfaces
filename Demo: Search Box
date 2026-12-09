@@ -59,6 +59,9 @@ def render_search_box() -> None:
 
 # AUTOCOMPLETE MANAGEMENT -----------------------------------------------------
 def apply_suggestion() -> None:
+    """
+    Commits the chosen suggestion into the Entry and fires the callback.
+    """
     pass
 
 
@@ -70,6 +73,9 @@ def hide_autocomplete_results() -> None:
 
 
 def show_autocomplete_results() -> None:
+    """
+    Opens or updates the floating suggestion list directly below the search pill.
+    """
     pass
 
 
