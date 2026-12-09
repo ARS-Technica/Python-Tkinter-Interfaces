@@ -78,12 +78,26 @@ def focus() -> None:
     pass
 
 
-def on_focus() -> None:
+def on_focus_in() -> None:
+    pass
+
+
+def on_focus_out() -> None:
+    pass
+
+
+def on_text_changed() -> None:
+    """
+    Filters suggestions whenever the user types into the Entry.
+    """
     pass
 
 
 # CREATE WIDGETS --------------------------------------------------------------
 def create_search_box() -> None:
+    """
+    Constructs an anti-aliased rounded search input with live autocomplete.
+    """
     pass
 
 
