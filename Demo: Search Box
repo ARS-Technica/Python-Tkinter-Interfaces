@@ -15,7 +15,6 @@ import tkinter as tk
 
 
 # Sample Data
-
 SAMPLE_TAGS = [
     "Assembly",
     "Bash",
@@ -48,6 +47,12 @@ SAMPLE_TAGS = [
     "TypeScript",
     "Zig"
 ]
+
+
+# Design Palette 
+SEARCH_BOX_THEME = {
+}
+
 
 # RENDERING PIPELINE ----------------------------------------------------------
 def render_search_box() -> None:
