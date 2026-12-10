@@ -62,6 +62,7 @@ def render_search_box() -> None:
     """
     pass
 
+
 # AUTOCOMPLETE MANAGEMENT -----------------------------------------------------
 def apply_suggestion() -> None:
     """
@@ -110,7 +111,17 @@ def on_key_navigate() -> None:
 def on_text_changed() -> None:
     """
     Filters suggestions whenever the user types into the Entry.
+
+    Runs automatically every time the Entry's StringVar changes. Filters
+    available suggestions and updates the dropdown list.
     """
+    # Ignore changes caused by placeholder swaps or programmatic selection
+
+    # If the user backspaced everything, hide the dropdown
+
+    # Tier 1: Items that begin with the typed text (most relevant)
+
+    # Tier 2: Items that contain the typed text anywhere else in the string
     pass
 
 
