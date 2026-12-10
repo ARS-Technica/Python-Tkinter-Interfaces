@@ -104,8 +104,26 @@ def on_focus_out() -> None:
 def on_key_navigate() -> None:
     """
     Handles Up, Down, Return, and Escape while focus remains in the Entry.
+
+    Intercepts Up, Down, Return, and Escape keys inside the Entry box so the
+    user can browse and pick suggestions without moving focus to the Listbox.
+    Returning "break" stops Tkinter from processing the key any further.
     """
+    # Pressing Escape closes the suggestion dropdown immediately
+
+    # If the dropdown isn't open, allow Return to submit whatever raw text was typed
+
+    # Find which row is currently highlighted in the Listbox (default to row 0)
+
+    # Move selection down one row
+
+    # Move selection up one row
+
+    # Commit the currently highlighted suggestion into the Entry box
+
     pass
+
+    return None
 
 
 def on_text_changed() -> None:
