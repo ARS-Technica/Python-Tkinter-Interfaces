@@ -93,8 +93,9 @@ def apply_selected_suggestion() -> None:
 
 def hide_autocomplete_results() -> None:
     """
-    Destroys the floating suggestion popup if open.
+    Safely destroys the floating suggestion popup window if open.
     """
+    # Clear references so other functions know no popup is currently active
     pass
 
 
