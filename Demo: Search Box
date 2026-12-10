@@ -112,13 +112,21 @@ def focus() -> None:
 
 
 def on_focus_in() -> None:
+    """
+    Highlights the pill border and clears placeholder text when in focus.
+    """
+
+    # If placeholder text is currently displayed, wipe it and switch to active text color
     pass
 
 
 def on_focus_out() -> None:
     """
-    Delay popup close slightly so a Listbox click event registers first
+    Dims the pill border, closes the dropdown, and restores placeholder text
+    if the user left the input empty.
     """
+
+    # Restore gray placeholder text if nothing was typed
     pass
 
 
