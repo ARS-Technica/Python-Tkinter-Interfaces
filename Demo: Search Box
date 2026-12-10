@@ -77,10 +77,17 @@ def render_search_box() -> None:
 
 
 # AUTOCOMPLETE MANAGEMENT -----------------------------------------------------
-def apply_suggestion() -> None:
+def apply_selected_suggestion() -> None:
     """
-    Commits the chosen suggestion into the Entry and fires the callback.
+    Writes a chosen suggestion into the Entry box, closes the popup,
+    restores cursor focus, and notifies any external callback.
     """
+    # Close the dropdown list now that a selection has been made
+
+    # Move the blinking text cursor to the end of the word and focus the Entry
+
+    # Run the user's selection callback if one was provided
+
     pass
 
 
