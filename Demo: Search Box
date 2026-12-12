@@ -218,24 +218,16 @@ def create_search_box() -> None:
     )
     canvas.create_window(16, height // 2, window=entry, anchor="w", width=width - 32)
 
-    # Centralized style dictionary
+    # Bind StringVar edits, focus shifts, keyboard navigation, and canvas clicks
+    var.trace_add("write", lambda *_: _on_text_changed(state))
+    entry.bind("<FocusIn>", lambda e: _on_focus_in(state))
+    entry.bind("<FocusOut>", lambda e: _on_focus_out(state))
+    entry.bind("<KeyPress>", lambda e: _on_key_navigate(e, state))
+    canvas.bind("<Button-1>", lambda e: entry.focus_set())
 
     # Draw the initial idle state of the pill
-
-
-    return canvas
-
-
-def keybindings() -> None:
-    """
-    Bind edits, focus shifts, keyboard navigation, and canvas clicks
-    """
-    pass
-
-    entry.bind("<FocusIn>", lambda e:)
-    entry.bind("<FocusOut>", lambda e:)
-    entry.bind("<KeyPress>", lambda e:)
-    canvas.bind("<Button-1>", lambda e:)
+    render_search_box(state)
+    return canvas, state
 
 
 # APPLICATION CREATION --------------------------------------------------------
