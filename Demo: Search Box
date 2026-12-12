@@ -187,9 +187,22 @@ def create_search_box() -> None:
     """
     Constructs an anti-aliased rounded search input with live autocomplete.
     """
-    # Inherit the parent's background color
+    # Inherit the parent's background color so anti-aliased edges blend smoothly
+    try:
+        parent_bg = parent.cget("bg")
+    except Exception:
+        parent_bg = "#1E1E1E"
 
     # Create canvas for the anti-aliased pill image and embeds the Entry widget
+    canvas = tk.Canvas(
+        parent,
+        width=width,
+        height=height,
+        bg=parent_bg,
+        highlightthickness=0,
+        borderwidth=0,
+    )
+    bg_img_id = canvas.create_image(0, 0, anchor="nw")
 
     # Borderless Entry widget positioned inside the rounded pill
 
