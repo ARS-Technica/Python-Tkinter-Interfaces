@@ -197,11 +197,14 @@ def keybindings() -> None:
 
 # APPLICATION CREATION --------------------------------------------------------
 def create_application() -> None:
+    pass
+
     root = tk.Tk()
     root.title("Demo: Search Box")
     root.geometry("500x300")
-    
-    pass
+
+    # Close popup cleanly if the main window is dragged or resized
+    root.mainloop()
 
 
 # LAUNCH APPLICATION ----------------------------------------------------------
