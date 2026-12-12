@@ -105,6 +105,12 @@ def show_autocomplete_results() -> None:
     """
     pass
 
+    # Step 1: Build the floating Toplevel + Listbox (only if it isn't already open)
+
+    # Step 2: Clear old rows and insert the new matching suggestions
+
+    # Step 3: Calculate screen coordinates to anchor the popup below the pill
+
 
 # EVENT & KEYBOARD ROUTING ----------------------------------------------------
 def focus() -> None:
