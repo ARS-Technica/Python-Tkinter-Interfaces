@@ -197,6 +197,10 @@ def keybindings() -> None:
 
 # APPLICATION CREATION --------------------------------------------------------
 def create_application() -> None:
+    root = tk.Tk()
+    root.title("Demo: Search Box")
+    root.geometry("500x300")
+    
     pass
 
 
