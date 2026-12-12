@@ -195,6 +195,12 @@ def keybindings() -> None:
     """
     pass
 
+    entry.bind("<FocusIn>", lambda e:)
+    entry.bind("<FocusOut>", lambda e:)
+    entry.bind("<KeyPress>", lambda e:)
+    canvas.bind("<Button-1>", lambda e:)
+
+
 # APPLICATION CREATION --------------------------------------------------------
 def create_application() -> None:
     pass
