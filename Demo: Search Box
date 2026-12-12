@@ -205,11 +205,25 @@ def create_search_box() -> None:
     bg_img_id = canvas.create_image(0, 0, anchor="nw")
 
     # Borderless Entry widget positioned inside the rounded pill
+    entry = tk.Entry(
+        canvas,
+        textvariable=var,
+        bg=SEARCH_BOX_THEME["bg_field"],
+        fg=SEARCH_BOX_THEME["fg_placeholder"],
+        insertbackground="#FFFFFF",
+        font=("Segoe UI", 10),
+        relief="flat",
+        borderwidth=0,
+        highlightthickness=0,
+    )
+    canvas.create_window(16, height // 2, window=entry, anchor="w", width=width - 32)
 
     # Centralized style dictionary
 
     # Draw the initial idle state of the pill
-    pass
+
+
+    return canvas
 
 
 def keybindings() -> None:
