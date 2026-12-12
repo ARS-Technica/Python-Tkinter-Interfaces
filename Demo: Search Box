@@ -101,14 +101,18 @@ def hide_autocomplete_results() -> None:
 
 def show_autocomplete_results() -> None:
     """
-    Opens or updates the floating suggestion list directly below the search pill.
+    Opens or updates the floating suggestion list directly below the search box.
     """
     pass
+    # If nothing matched the user's typing, close any open dropdown and exit
+
 
     # Step 1: Build the floating Toplevel + Listbox (only if it isn't already open)
-
+        # Remove OS window title bar, close buttons, and drop shadow chrome
+        # Use a crisp outer border
+        # Convert the mouse click's Y coordinate into a row index and select it
     # Step 2: Clear old rows and insert the new matching suggestions
-
+        # Highlight the first suggestion 
     # Step 3: Calculate screen coordinates to anchor the popup below the pill
 
 
