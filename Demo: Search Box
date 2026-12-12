@@ -213,11 +213,24 @@ def keybindings() -> None:
 
 # APPLICATION CREATION --------------------------------------------------------
 def create_application() -> None:
-    pass
-
     root = tk.Tk()
     root.title("Demo: Search Box")
     root.geometry("500x300")
+
+    lbl_status = tk.Label(
+        root,
+        text="Type to search and press Enter:",
+        font=("Segoe UI", 10),
+        bg="#1E1E1E",
+        fg="#CCCCCC",
+    )
+    lbl_status.pack(pady=(45, 18))
+
+    search_box, _ = create_search_box(
+        root,
+        suggestions=SAMPLE_TAGS
+    )
+    search_box.pack()
 
     # Close popup cleanly if the main window is dragged or resized
     root.mainloop()
