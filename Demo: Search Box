@@ -197,13 +197,16 @@ def _on_text_changed() -> None:
     available suggestions and updates the dropdown list.
     """
     # Ignore changes caused by placeholder swaps or programmatic selection
+    if state["suppress_trace"] or state["showing_placeholder"]:
+        return
 
     # If the user backspaced everything, hide the dropdown
 
     # Tier 1: Items that begin with the typed text (most relevant)
 
     # Tier 2: Items that contain the typed text anywhere else in the string
-    pass
+
+    show_autocomplete_popup(state)
 
 
 # CREATE WIDGETS --------------------------------------------------------------
