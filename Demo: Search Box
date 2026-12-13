@@ -113,7 +113,11 @@ def show_autocomplete_results() -> None:
         return
 
 
-    # Step 1: Build the floating Toplevel + Listbox (only if it isn't already open)
+    # Step 1: Build the floating Toplevel + Listbox only if it isn't already open
+    if state["popup"] is None or not state["popup"].winfo_exists():
+        # Create popup window if not already open
+        popup = tk.Toplevel(canvas)
+
         # Remove OS window title bar, close buttons, and drop shadow chrome
         # Use a crisp outer border
         # Convert the mouse click's Y coordinate into a row index and select it
