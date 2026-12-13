@@ -95,16 +95,22 @@ def hide_autocomplete_results() -> None:
     """
     Safely destroys the floating suggestion popup window if open.
     """
-    # Clear references so other functions know no popup is currently active
     pass
+
+    # Clear references so other functions know no popup is currently active
+    state["popup"] = None
+    state["listbox"] = None
+    state["matches"] = []
 
 
 def show_autocomplete_results() -> None:
     """
     Opens or updates the floating suggestion list directly below the search box.
     """
-    pass
     # If nothing matched the user's typing, close any open dropdown and exit
+    if not matches:
+        hide_autocomplete_results(state)
+        return
 
 
     # Step 1: Build the floating Toplevel + Listbox (only if it isn't already open)
@@ -121,7 +127,7 @@ def focus() -> None:
     pass
 
 
-def on_focus_in() -> None:
+def _on_focus_in() -> None:
     """
     Highlights the pill border and clears placeholder text when in focus.
     """
@@ -130,7 +136,7 @@ def on_focus_in() -> None:
     pass
 
 
-def on_focus_out() -> None:
+def _on_focus_out() -> None:
     """
     Dims the pill border, closes the dropdown, and restores placeholder text
     if the user left the input empty.
@@ -140,7 +146,7 @@ def on_focus_out() -> None:
     pass
 
 
-def on_key_navigate() -> None:
+def _on_key_navigate() -> None:
     """
     Handles Up, Down, Return, and Escape while focus remains in the Entry.
 
@@ -165,7 +171,7 @@ def on_key_navigate() -> None:
     return None
 
 
-def on_text_changed() -> None:
+def _on_text_changed() -> None:
     """
     Filters suggestions whenever the user types into the Entry.
 
@@ -228,6 +234,28 @@ def create_search_box(
         highlightthickness=0,
     )
     canvas.create_window(16, height // 2, window=entry, anchor="w", width=width - 32)
+
+    # Centralized style dictionary passed to all rendering and event helpers
+    state = {
+        "canvas": canvas,
+        "bg_img_id": bg_img_id,
+        "img_ref": None,
+        "entry": entry,
+        "var": var,
+        "w": width,
+        "h": height,
+        "scale": scale,
+        "theme": SEARCH_BOX_THEME,
+        "suggestions": suggestions,
+        "placeholder": placeholder,
+        "showing_placeholder": True,
+        "is_focused": False,
+        "suppress_trace": False,
+        "popup": None,
+        "listbox": None,
+        "matches": [],
+        "on_select": on_select,
+    }
 
     # Bind StringVar edits, focus shifts, keyboard navigation, and canvas clicks
     var.trace_add("write", lambda *_: _on_text_changed(state))
