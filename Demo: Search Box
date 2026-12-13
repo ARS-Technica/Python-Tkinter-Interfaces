@@ -183,9 +183,20 @@ def on_text_changed() -> None:
 
 
 # CREATE WIDGETS --------------------------------------------------------------
-def create_search_box() -> None:
+def create_search_box(
+    parent: tk.Misc,
+    suggestions: list[str],
+    placeholder: str = "Search technologies...",
+    width: int = 340,
+    height: int = 38,
+    scale: int = 4,
+    on_select: Optional[Callable[[str], None]] = None,
+) -> tuple[tk.Canvas, dict]:
     """
     Constructs an anti-aliased rounded search input with live autocomplete.
+
+    Builds the composite search widget: a Pillow-rendered Canvas pill holding
+    a borderless Entry widget, wired to its state dictionary and event handlers.
     """
     # Inherit the parent's background color so anti-aliased edges blend smoothly
     try:
