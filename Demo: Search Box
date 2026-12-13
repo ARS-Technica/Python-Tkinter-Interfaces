@@ -116,6 +116,9 @@ def show_autocomplete_results() -> None:
         hide_autocomplete_results(state)
         return
 
+    state["matches"] = matches
+    canvas: tk.Canvas = state["canvas"]
+    theme = state["theme"]
 
     # Step 1: Build the floating Toplevel + Listbox only if it isn't already open
     if state["popup"] is None or not state["popup"].winfo_exists():
