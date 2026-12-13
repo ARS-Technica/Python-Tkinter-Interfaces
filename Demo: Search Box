@@ -128,7 +128,14 @@ def show_autocomplete_results() -> None:
         # Remove OS window title bar, close buttons, and drop shadow chrome
         # Use a crisp outer border
         # Convert the mouse click's Y coordinate into a row index and select it
+
     # Step 2: Clear old rows and insert the new matching suggestions
+    # Populate items and size popup height cleanly
+    listbox = state["listbox"]
+    listbox.delete(0, tk.END)
+    for item in matches:
+        listbox.insert(tk.END, f"  {item}")  # Leading spaces act as left text padding
+
         # Highlight the first suggestion 
     # Step 3: Calculate screen coordinates to anchor the popup below the pill
 
