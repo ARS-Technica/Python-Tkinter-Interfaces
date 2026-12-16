@@ -190,11 +190,21 @@ def _on_key_navigate() -> None:
     cur = listbox.curselection()
     idx = cur[0] if cur else 0
 
-    # Move selection down one row
+    # Move selection down one row, wrapping back to the top at the end
     if event.keysym == "Down":
+        next_idx = (idx + 1) % count
+        listbox.selection_clear(0, tk.END)
+        listbox.selection_set(next_idx)
+        listbox.see(next_idx)
+        return "break"
 
-    # Move selection up one row
+    # Move selection up one row, wrapping to the bottom from row 0
     if event.keysym == "Up":
+        next_idx = (idx - 1) % count
+        listbox.selection_clear(0, tk.END)
+        listbox.selection_set(next_idx)
+        listbox.see(next_idx)
+        return "break"
 
     # Commit the currently highlighted suggestion into the Entry box
     if event.keysym == "Return":
