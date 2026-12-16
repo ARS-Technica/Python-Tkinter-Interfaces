@@ -199,7 +199,7 @@ def _on_key_navigate() -> None:
     return None
 
 
-def _on_text_changed() -> None:
+def _on_text_changed(state: dict) -> None:
     """
     Filters suggestions whenever the user types into the Entry.
 
@@ -209,6 +209,8 @@ def _on_text_changed() -> None:
     # Ignore changes caused by placeholder swaps or programmatic selection
     if state["suppress_trace"] or state["showing_placeholder"]:
         return
+
+    query = state["var"].get().strip().lower()
 
     # If the user backspaced everything, hide the dropdown
     if not query:
@@ -224,7 +226,7 @@ def _on_text_changed() -> None:
         if query in s.lower() and s not in prefix_matches
     ]
 
-    show_autocomplete_popup(state, prefix_matches, sub_matches)
+    show_autocomplete_popup(state, prefix_matches + sub_matches)
 
 
 # CREATE WIDGETS --------------------------------------------------------------
