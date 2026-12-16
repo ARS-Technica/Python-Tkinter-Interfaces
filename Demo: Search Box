@@ -181,10 +181,14 @@ def _on_key_navigate() -> None:
 
     # If the dropdown isn't open, allow Return to submit whatever raw text was typed
 
+    count = len(state["matches"])
+
     if count == 0:
         return None
 
     # Find which row is currently highlighted in the Listbox (default to row 0)
+    cur = listbox.curselection()
+    idx = cur[0] if cur else 0
 
     # Move selection down one row
     if event.keysym == "Down":
@@ -194,6 +198,8 @@ def _on_key_navigate() -> None:
 
     # Commit the currently highlighted suggestion into the Entry box
     if event.keysym == "Return":
+        apply_selected_suggestion(state, state["matches"][idx])
+        return "break"
 
     # Let all normal typing keys (letters, numbers, BackSpace) pass through
     return None
