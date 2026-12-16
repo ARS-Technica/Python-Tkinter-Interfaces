@@ -176,6 +176,9 @@ def _on_key_navigate() -> None:
 
     # If the dropdown isn't open, allow Return to submit whatever raw text was typed
 
+    if count == 0:
+        return None
+
     # Find which row is currently highlighted in the Listbox (default to row 0)
 
     # Move selection down one row
