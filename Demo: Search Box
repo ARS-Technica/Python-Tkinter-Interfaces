@@ -175,6 +175,9 @@ def _on_key_navigate() -> None:
     Returning "break" stops Tkinter from processing the key any further.
     """
     # Pressing Escape closes the suggestion dropdown immediately
+    if event.keysym == "Escape":
+        hide_autocomplete_results(state)
+        return "break"
 
     # If the dropdown isn't open, allow Return to submit whatever raw text was typed
 
@@ -192,6 +195,7 @@ def _on_key_navigate() -> None:
     # Commit the currently highlighted suggestion into the Entry box
     if event.keysym == "Return":
 
+    # Let all normal typing keys (letters, numbers, BackSpace) pass through
     return None
 
 
