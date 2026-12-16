@@ -201,6 +201,9 @@ def _on_text_changed() -> None:
         return
 
     # If the user backspaced everything, hide the dropdown
+    if not query:
+        hide_autocomplete_results(state)
+        return
 
     # Tier 1: Items that begin with the typed text (most relevant)
 
