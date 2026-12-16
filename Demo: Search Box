@@ -206,10 +206,15 @@ def _on_text_changed() -> None:
         return
 
     # Tier 1: Items that begin with the typed text (most relevant)
+    prefix_matches = [s for s in state["suggestions"] if s.lower().startswith(query)]
 
     # Tier 2: Items that contain the typed text anywhere else in the string
+    sub_matches = [
+        s for s in state["suggestions"]
+        if query in s.lower() and s not in prefix_matches
+    ]
 
-    show_autocomplete_popup(state)
+    show_autocomplete_popup(state, prefix_matches, sub_matches)
 
 
 # CREATE WIDGETS --------------------------------------------------------------
