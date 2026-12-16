@@ -161,7 +161,8 @@ def _on_focus_out() -> None:
     """
 
     # Restore gray placeholder text if nothing was typed
-    pass
+    if not state["var"].get().strip():
+        state["entry"].configure(fg=state["theme"]["fg_placeholder"])
 
 
 def _on_key_navigate() -> None:
