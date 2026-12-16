@@ -179,10 +179,13 @@ def _on_key_navigate() -> None:
     # Find which row is currently highlighted in the Listbox (default to row 0)
 
     # Move selection down one row
+    if event.keysym == "Down":
 
     # Move selection up one row
+    if event.keysym == "Up":
 
     # Commit the currently highlighted suggestion into the Entry box
+    if event.keysym == "Return":
 
     pass
 
