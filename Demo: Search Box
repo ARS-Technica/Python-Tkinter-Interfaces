@@ -151,7 +151,8 @@ def _on_focus_in() -> None:
     """
 
     # If placeholder text is currently displayed, wipe it and switch to active text color
-    pass
+    if state["showing_placeholder"]: 
+        state["entry"].configure(fg=state["theme"]["fg_text"])
 
 
 def _on_focus_out() -> None:
