@@ -187,8 +187,6 @@ def _on_key_navigate() -> None:
     # Commit the currently highlighted suggestion into the Entry box
     if event.keysym == "Return":
 
-    pass
-
     return None
 
 
