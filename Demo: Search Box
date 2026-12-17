@@ -71,6 +71,13 @@ def render_search_box(state: dict) -> None:
     # Calculate the oversized virtual canvas dimensions
     sw, sh = w * scale, h * scale
 
+    # Choose the active blue border if focused, otherwise the subtle gray border
+    border_color = (
+        state["theme"]["border_focus"]
+        if state["is_focused"]
+        else state["theme"]["border_idle"]
+    )
+
     # Inset the drawing bounds by half the stroke width so the border isn't clipped
 
     # Set corner radius to half the height to create a full stadium/pill shape
