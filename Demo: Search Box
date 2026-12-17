@@ -55,7 +55,7 @@ SEARCH_BOX_THEME = {
 
 
 # RENDERING PIPELINE ----------------------------------------------------------
-def render_search_box() -> None:
+def render_search_box(state: dict) -> None:
     """
     Draws the rounded pill background and border at 4x resolution in Pillow,
     downsamples it with Lanczos for smooth edges, and updates the Canvas image.
@@ -64,16 +64,22 @@ def render_search_box() -> None:
     canvas: tk.Canvas = state["canvas"]
 
     # Match the outer canvas background so corners blend seamlessly into the window
+    parent_bg = canvas.cget("bg")
+    w, h = state["w"], state["h"]
+    scale = state["scale"]
 
     # Calculate the oversized virtual canvas dimensions
+    sw, sh = w * scale, h * scale
 
     # Inset the drawing bounds by half the stroke width so the border isn't clipped
 
     # Set corner radius to half the height to create a full stadium/pill shape
 
     # Create the high-resolution image buffer and draw the rounded pill
+    img = Image.new("RGBA", (sw, sh), parent_bg)
 
     # Shrink back to actual widget dimensions with Lanczos anti-aliasing
+    smooth_img = img.resize((w, h), Image.Resampling.LANCZOS)
 
     pass
 
