@@ -78,9 +78,14 @@ def render_search_box(state: dict) -> None:
         else state["theme"]["border_idle"]
     )
 
+    # Scale the border thickness so it downsamples to ~1.5px on screen
+    stroke_w = max(2, int(1.5 * scale))
+
     # Inset the drawing bounds by half the stroke width so the border isn't clipped
+    inset = stroke_w // 2
 
     # Set corner radius to half the height to create a full stadium/pill shape
+    radius = (sh - stroke_w) // 2
 
     # Create the high-resolution image buffer and draw the rounded pill
     img = Image.new("RGBA", (sw, sh), parent_bg)
