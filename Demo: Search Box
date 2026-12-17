@@ -93,7 +93,8 @@ def render_search_box(state: dict) -> None:
     # Shrink back to actual widget dimensions with Lanczos anti-aliasing
     smooth_img = img.resize((w, h), Image.Resampling.LANCZOS)
 
-    pass
+    # Store the PhotoImage in state so Python's garbage collector doesn't delete it
+    state["img_ref"] = ImageTk.PhotoImage(smooth_img)
 
 
 # AUTOCOMPLETE MANAGEMENT -----------------------------------------------------
