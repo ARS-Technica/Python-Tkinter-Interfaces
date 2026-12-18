@@ -221,12 +221,21 @@ def _on_key_navigate() -> None:
     user can browse and pick suggestions without moving focus to the Listbox.
     Returning "break" stops Tkinter from processing the key any further.
     """
+    listbox: Optional[tk.Listbox] = state["listbox"]
+
     # Pressing Escape closes the suggestion dropdown immediately
     if event.keysym == "Escape":
         hide_autocomplete_results(state)
         return "break"
 
     # If the dropdown isn't open, allow Return to submit whatever raw text was typed
+    if listbox is None or not listbox.winfo_exists():
+        if event.keysym == "Return" and not state["showing_placeholder"]:
+            val = state["var"].get().strip()
+            if val and state["on_select"]:
+                state["on_select"](val)
+            return "break"
+        return None
 
     count = len(state["matches"])
 
