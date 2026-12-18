@@ -171,25 +171,20 @@ def show_autocomplete_results() -> None:
 
 
 # EVENT & KEYBOARD ROUTING ----------------------------------------------------
-def _on_focus_out(state: dict) -> None:
+def _on_focus_in(state: dict) -> None:
     """
-    Dims the pill border, closes the dropdown, and restores placeholder text
-    if the user left the input empty.
+    Highlights the pill border and clears placeholder text when in focus.
     """
-    state["is_focused"] = False
+    state["is_focused"] = True
     render_search_box(state)
 
-    # Wait 120ms before closing the popup; otherwise clicking a suggestion row
-    # triggers <FocusOut> first and destroys the Listbox before the click registers
-    state["canvas"].after(120, lambda: hide_autocomplete_results(state))
-
-    # Restore gray placeholder text if nothing was typed
-    if not state["var"].get().strip():
+    # If placeholder text is currently displayed, wipe it and switch to active text color
+    if state["showing_placeholder"]:
         state["suppress_trace"] = True
-        state["var"].set(state["placeholder"])
+        state["var"].set("")
         state["suppress_trace"] = False
-        state["showing_placeholder"] = True
-        state["entry"].configure(fg=state["theme"]["fg_placeholder"])
+        state["showing_placeholder"] = False
+        state["entry"].configure(fg=state["theme"]["fg_text"])
 
 
 def _on_focus_out(state: dict) -> None:
