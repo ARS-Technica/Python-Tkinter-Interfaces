@@ -103,6 +103,7 @@ def render_search_box(state: dict) -> None:
 
     # Store the PhotoImage in state so Python's garbage collector doesn't delete it
     state["img_ref"] = ImageTk.PhotoImage(smooth_img)
+    canvas.itemconfig(state["bg_img_id"], image=state["img_ref"])
 
 
 # AUTOCOMPLETE MANAGEMENT -----------------------------------------------------
