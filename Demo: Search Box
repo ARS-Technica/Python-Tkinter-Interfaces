@@ -89,6 +89,14 @@ def render_search_box(state: dict) -> None:
 
     # Create the high-resolution image buffer and draw the rounded pill
     img = Image.new("RGBA", (sw, sh), parent_bg)
+    draw = ImageDraw.Draw(img)
+    draw.rounded_rectangle(
+        [inset, inset, sw - 1 - inset, sh - 1 - inset],
+        radius=radius,
+        fill=state["theme"]["bg_field"],
+        outline=border_color,
+        width=stroke_w,
+    )
 
     # Shrink back to actual widget dimensions with Lanczos anti-aliasing
     smooth_img = img.resize((w, h), Image.Resampling.LANCZOS)
