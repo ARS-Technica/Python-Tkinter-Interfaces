@@ -171,10 +171,6 @@ def show_autocomplete_results() -> None:
 
 
 # EVENT & KEYBOARD ROUTING ----------------------------------------------------
-def focus() -> None:
-    pass
-
-
 def _on_focus_out(state: dict) -> None:
     """
     Dims the pill border, closes the dropdown, and restores placeholder text
