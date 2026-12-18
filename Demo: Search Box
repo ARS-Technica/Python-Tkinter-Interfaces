@@ -213,7 +213,7 @@ def _on_focus_out(state: dict) -> None:
         state["entry"].configure(fg=state["theme"]["fg_placeholder"])
 
 
-def _on_key_navigate() -> None:
+def _on_key_navigate(event: tk.Event, state: dict) -> Optional[str]:
     """
     Handles Up, Down, Return, and Escape while focus remains in the Entry.
 
@@ -238,7 +238,6 @@ def _on_key_navigate() -> None:
         return None
 
     count = len(state["matches"])
-
     if count == 0:
         return None
 
