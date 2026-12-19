@@ -395,15 +395,19 @@ def create_application() -> None:
     )
     lbl_status.pack(pady=(45, 18))
 
+    # Callback triggered whenever the user picks a suggestion or presses Enter
+    def handle_selection(chosen: str) -> None:
+        lbl_status.configure(text=f"Selected: {chosen}", fg="#4CC2FF")
+
     search_box, _ = create_search_box(
         root,
-        suggestions=SAMPLE_TAGS
+        suggestions=SAMPLE_TAGS,
+        on_select=handle_selection,
     )
     search_box.pack()
 
     # Close popup cleanly if the main window is dragged or resized
     root.mainloop()
-
 
 # LAUNCH APPLICATION ----------------------------------------------------------
 if __name__ == "__main__":
