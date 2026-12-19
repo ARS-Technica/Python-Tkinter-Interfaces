@@ -171,10 +171,14 @@ def show_autocomplete_results() -> None:
     # Populate items and size popup height cleanly
     listbox = state["listbox"]
     listbox.delete(0, tk.END)
+
     for item in matches:
         listbox.insert(tk.END, f"  {item}")  # Leading spaces act as left text padding
 
-    # Highlight the first suggestion 
+    # Highlight the first suggestion by default so pressing Enter selects it immediately
+    listbox.selection_clear(0, tk.END)
+    listbox.selection_set(0)
+    
     # Step 3: Calculate screen coordinates to anchor the popup below the pill
 
 
