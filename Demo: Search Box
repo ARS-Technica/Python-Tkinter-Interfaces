@@ -170,7 +170,7 @@ def show_autocomplete_results() -> None:
     for item in matches:
         listbox.insert(tk.END, f"  {item}")  # Leading spaces act as left text padding
 
-        # Highlight the first suggestion 
+    # Highlight the first suggestion 
     # Step 3: Calculate screen coordinates to anchor the popup below the pill
 
 
