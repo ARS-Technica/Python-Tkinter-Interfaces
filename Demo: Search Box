@@ -115,6 +115,8 @@ def apply_selected_suggestion() -> None:
     # Close the dropdown list now that a selection has been made
 
     # Move the blinking text cursor to the end of the word and focus the Entry
+    state["entry"].icursor(tk.END)
+    state["entry"].focus_set()
 
     # Run the user's selection callback if one was provided
 
