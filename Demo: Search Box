@@ -160,7 +160,11 @@ def show_autocomplete_results() -> None:
         popup = tk.Toplevel(canvas)
 
         # Remove OS window title bar, close buttons, and drop shadow chrome
-        # Use a crisp outer border
+        popup.wm_overrideredirect(True)
+        
+        # Use a 1px padding on the Toplevel to act as a crisp outer border
+        popup.configure(bg=theme["popup_border"], padx=1, pady=1)
+        
         # Convert the mouse click's Y coordinate into a row index and select it
 
     # Step 2: Clear old rows and insert the new matching suggestions
