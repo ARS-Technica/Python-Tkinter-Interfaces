@@ -382,9 +382,20 @@ def create_search_box(
 
 # APPLICATION CREATION --------------------------------------------------------
 def create_application() -> None:
+    """
+    Sets up a test window to demonstrate the search widget.
+    """
+    # Enable per-monitor DPI awareness on Windows so text and Pillow images stay sharp
+    import ctypes
+    try:
+        ctypes.windll.shcore.SetProcessDpiAwareness(2)
+    except Exception:
+        pass
+
     root = tk.Tk()
     root.title("Demo: Search Box")
-    root.geometry("500x300")
+    root.geometry("520x320")
+    root.configure(bg="#1E1E1E")
 
     lbl_status = tk.Label(
         root,
@@ -408,6 +419,7 @@ def create_application() -> None:
 
     # Close popup cleanly if the main window is dragged or resized
     root.mainloop()
+
 
 # LAUNCH APPLICATION ----------------------------------------------------------
 if __name__ == "__main__":
