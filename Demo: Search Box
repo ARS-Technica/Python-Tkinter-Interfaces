@@ -141,7 +141,7 @@ def hide_autocomplete_results(state: dict) -> None:
     state["matches"] = []
 
 
-def show_autocomplete_results() -> None:
+def show_autocomplete_results(state: dict, matches: list[str]) -> None:
     """
     Opens or updates the floating suggestion list directly below the search box.
     """
@@ -166,6 +166,10 @@ def show_autocomplete_results() -> None:
         popup.configure(bg=theme["popup_border"], padx=1, pady=1)
         
         # Convert the mouse click's Y coordinate into a row index and select it
+        def on_list_click(event: tk.Event) -> None:
+            idx = listbox.nearest(event.y)
+            if 0 <= idx < len(state["matches"]):
+                apply_selected_suggestion(state, state["matches"][idx])
 
     # Step 2: Clear old rows and insert the new matching suggestions
     # Populate items and size popup height cleanly
