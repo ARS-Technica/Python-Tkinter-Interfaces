@@ -9,12 +9,11 @@ auto-complete results are based on an array.  Ideally, a more complete version
 would use an MySQL database for more robut results. 
 """
 
-
-# Imports
+import ctypes
 import tkinter as tk
+from typing import Callable, Optional
+from PIL import Image, ImageDraw, ImageTk
 
-
-# Sample Data
 SAMPLE_TAGS = [
     "Assembly",
     "Bash",
@@ -51,6 +50,15 @@ SAMPLE_TAGS = [
 
 # Design Palette 
 SEARCH_BOX_THEME = {
+    "bg_field": "#252526",
+    "border_idle": "#3C3C3C",
+    "border_focus": "#0078D4",
+    "fg_text": "#FFFFFF",
+    "fg_placeholder": "#8E8E93",
+    "popup_bg": "#252526",
+    "popup_border": "#3C3C3C",
+    "item_hover": "#094771",
+    "item_fg": "#E0E0E0",
 }
 
 
@@ -68,7 +76,7 @@ def render_search_box(state: dict) -> None:
     w, h = state["w"], state["h"]
     scale = state["scale"]
 
-    # Calculate the oversized virtual canvas dimensions
+    # Calculate the oversized virtual canvas dimensions (e.g., 340x38 -> 1360x152)
     sw, sh = w * scale, h * scale
 
     # Choose the active blue border if focused, otherwise the subtle gray border
@@ -107,24 +115,6 @@ def render_search_box(state: dict) -> None:
 
 
 # AUTOCOMPLETE MANAGEMENT -----------------------------------------------------
-def apply_selected_suggestion() -> None:
-    """
-    Writes a chosen suggestion into the Entry box, closes the popup,
-    restores cursor focus, and notifies any external callback.
-    """
-    # Close the dropdown list now that a selection has been made
-    hide_autocomplete_results(state)
-
-
-    # Move the blinking text cursor to the end of the word and focus the Entry
-    state["entry"].icursor(tk.END)
-    state["entry"].focus_set()
-
-    # Run the user's selection callback if one was provided
-    if state["on_select"]:
-        state["on_select"](value)
-
-
 def hide_autocomplete_results(state: dict) -> None:
     """
     Safely destroys the floating suggestion popup window if open.
@@ -141,6 +131,29 @@ def hide_autocomplete_results(state: dict) -> None:
     state["matches"] = []
 
 
+def apply_selected_suggestion(state: dict, value: str) -> None:
+    """
+    Writes a chosen suggestion into the Entry box, closes the popup,
+    restores cursor focus, and notifies any external callback.
+    """
+    # Temporarily silence the StringVar trace so setting the text doesn't
+    # immediately re-trigger _on_text_changed and reopen the dropdown
+    state["suppress_trace"] = True
+    state["var"].set(value)
+    state["suppress_trace"] = False
+
+    # Close the dropdown list now that a selection has been made
+    hide_autocomplete_results(state)
+
+    # Move the blinking text cursor to the end of the word and focus the Entry
+    state["entry"].icursor(tk.END)
+    state["entry"].focus_set()
+
+    # Run the user's selection callback if one was provided
+    if state["on_select"]:
+        state["on_select"](value)
+
+ 
 def show_autocomplete_results(state: dict, matches: list[str]) -> None:
     """
     Opens or updates the floating suggestion list directly below the search box.
@@ -161,10 +174,25 @@ def show_autocomplete_results(state: dict, matches: list[str]) -> None:
 
         # Remove OS window title bar, close buttons, and drop shadow chrome
         popup.wm_overrideredirect(True)
-        
+
         # Use a 1px padding on the Toplevel to act as a crisp outer border
         popup.configure(bg=theme["popup_border"], padx=1, pady=1)
-        
+
+        listbox = tk.Listbox(
+            popup,
+            bg=theme["popup_bg"],
+            fg=theme["item_fg"],
+            selectbackground=theme["item_hover"],
+            selectforeground="#FFFFFF",
+            font=("Segoe UI", 10),
+            borderwidth=0,
+            highlightthickness=0,
+            activestyle="none",      # Hides the dotted focus outline around rows
+            exportselection=False,   # Keeps selection highlighted even while Entry has focus
+            cursor="hand2",
+        )
+        listbox.pack(fill="both", expand=True)
+
         # Convert the mouse click's Y coordinate into a row index and select it
         def on_list_click(event: tk.Event) -> None:
             idx = listbox.nearest(event.y)
@@ -191,7 +219,7 @@ def show_autocomplete_results(state: dict, matches: list[str]) -> None:
     # Highlight the first suggestion by default so pressing Enter selects it immediately
     listbox.selection_clear(0, tk.END)
     listbox.selection_set(0)
-    
+
     # Step 3: Calculate screen coordinates to anchor the popup below the pill
     # Align below the search pill
     # winfo_rootx/y gives the widget's absolute position on the monitor
@@ -203,41 +231,34 @@ def show_autocomplete_results(state: dict, matches: list[str]) -> None:
 
 
 # EVENT & KEYBOARD ROUTING ----------------------------------------------------
-def _on_focus_in(state: dict) -> None:
+def _on_text_changed(state: dict) -> None:
     """
-    Highlights the pill border and clears placeholder text when in focus.
+    Filters suggestions whenever the user types into the Entry.
+
+    Runs automatically every time the Entry's StringVar changes. Filters
+    available suggestions and updates the dropdown list.
     """
-    state["is_focused"] = True
-    render_search_box(state)
+    # Ignore changes caused by placeholder swaps or programmatic selection
+    if state["suppress_trace"] or state["showing_placeholder"]:
+        return
 
-    # If placeholder text is currently displayed, wipe it and switch to active text color
-    if state["showing_placeholder"]:
-        state["suppress_trace"] = True
-        state["var"].set("")
-        state["suppress_trace"] = False
-        state["showing_placeholder"] = False
-        state["entry"].configure(fg=state["theme"]["fg_text"])
+    query = state["var"].get().strip().lower()
 
+    # If the user backspaced everything, hide the dropdown
+    if not query:
+        hide_autocomplete_results(state)
+        return
 
-def _on_focus_out(state: dict) -> None:
-    """
-    Dims the pill border, closes the dropdown, and restores placeholder text
-    if the user left the input empty.
-    """
-    state["is_focused"] = False
-    render_search_box(state)
+    # Tier 1: Items that begin with the typed text (most relevant)
+    prefix_matches = [s for s in state["suggestions"] if s.lower().startswith(query)]
 
-    # Wait 120ms before closing the popup; otherwise clicking a suggestion row
-    # triggers <FocusOut> first and destroys the Listbox before the click registers
-    state["canvas"].after(120, lambda: hide_autocomplete_results(state))
+    # Tier 2: Items that contain the typed text anywhere else in the string
+    sub_matches = [
+        s for s in state["suggestions"]
+        if query in s.lower() and s not in prefix_matches
+    ]
 
-    # Restore gray placeholder text if nothing was typed
-    if not state["var"].get().strip():
-        state["suppress_trace"] = True
-        state["var"].set(state["placeholder"])
-        state["suppress_trace"] = False
-        state["showing_placeholder"] = True
-        state["entry"].configure(fg=state["theme"]["fg_placeholder"])
+    show_autocomplete_results(state, prefix_matches + sub_matches)
 
 
 def _on_key_navigate(event: tk.Event, state: dict) -> Optional[str]:
@@ -297,34 +318,41 @@ def _on_key_navigate(event: tk.Event, state: dict) -> Optional[str]:
     return None
 
 
-def _on_text_changed(state: dict) -> None:
+def _on_focus_in(state: dict) -> None:
     """
-    Filters suggestions whenever the user types into the Entry.
-
-    Runs automatically every time the Entry's StringVar changes. Filters
-    available suggestions and updates the dropdown list.
+    Highlights the pill border and clears placeholder text when in focus.
     """
-    # Ignore changes caused by placeholder swaps or programmatic selection
-    if state["suppress_trace"] or state["showing_placeholder"]:
-        return
+    state["is_focused"] = True
+    render_search_box(state)
 
-    query = state["var"].get().strip().lower()
+    # If placeholder text is currently displayed, wipe it and switch to active text color
+    if state["showing_placeholder"]:
+        state["suppress_trace"] = True
+        state["var"].set("")
+        state["suppress_trace"] = False
+        state["showing_placeholder"] = False
+        state["entry"].configure(fg=state["theme"]["fg_text"])
 
-    # If the user backspaced everything, hide the dropdown
-    if not query:
-        hide_autocomplete_results(state)
-        return
 
-    # Tier 1: Items that begin with the typed text (most relevant)
-    prefix_matches = [s for s in state["suggestions"] if s.lower().startswith(query)]
+def _on_focus_out(state: dict) -> None:
+    """
+    Dims the pill border, closes the dropdown, and restores placeholder text
+    if the user left the input empty.
+    """
+    state["is_focused"] = False
+    render_search_box(state)
 
-    # Tier 2: Items that contain the typed text anywhere else in the string
-    sub_matches = [
-        s for s in state["suggestions"]
-        if query in s.lower() and s not in prefix_matches
-    ]
+    # Wait 120ms before closing the popup; otherwise clicking a suggestion row
+    # triggers <FocusOut> first and destroys the Listbox before the click registers
+    state["canvas"].after(120, lambda: hide_autocomplete_results(state))
 
-    show_autocomplete_popup(state, prefix_matches + sub_matches)
+    # Restore gray placeholder text if nothing was typed
+    if not state["var"].get().strip():
+        state["suppress_trace"] = True
+        state["var"].set(state["placeholder"])
+        state["suppress_trace"] = False
+        state["showing_placeholder"] = True
+        state["entry"].configure(fg=state["theme"]["fg_placeholder"])
 
 
 # CREATE WIDGETS --------------------------------------------------------------
@@ -361,6 +389,7 @@ def create_search_box(
     bg_img_id = canvas.create_image(0, 0, anchor="nw")
 
     # Borderless Entry widget positioned inside the rounded pill
+    var = tk.StringVar(value=placeholder)
     entry = tk.Entry(
         canvas,
         textvariable=var,
@@ -452,6 +481,4 @@ def create_application() -> None:
 # LAUNCH APPLICATION ----------------------------------------------------------
 if __name__ == "__main__":
     create_application()
-
-
 
