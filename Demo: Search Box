@@ -193,6 +193,11 @@ def show_autocomplete_results(state: dict, matches: list[str]) -> None:
     listbox.selection_set(0)
     
     # Step 3: Calculate screen coordinates to anchor the popup below the pill
+    root_x = canvas.winfo_rootx()
+    root_y = canvas.winfo_rooty() + state["h"]
+    popup_w = state["w"]
+    popup_h = visible_rows * 24 + 4
+    state["popup"].geometry(f"{popup_w}x{popup_h}+{root_x}+{root_y}")
 
 
 # EVENT & KEYBOARD ROUTING ----------------------------------------------------
