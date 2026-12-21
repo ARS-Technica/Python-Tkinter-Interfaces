@@ -193,9 +193,11 @@ def show_autocomplete_results(state: dict, matches: list[str]) -> None:
     listbox.selection_set(0)
     
     # Step 3: Calculate screen coordinates to anchor the popup below the pill
-    root_x = canvas.winfo_rootx()
-    root_y = canvas.winfo_rooty() + state["h"]
-    popup_w = state["w"]
+    # Align below the search pill
+    # winfo_rootx/y gives the widget's absolute position on the monitor
+    root_x = canvas.winfo_rootx() + 14
+    root_y = canvas.winfo_rooty() + state["h"] + 4
+    popup_w = state["w"] - 28
     popup_h = visible_rows * 24 + 4
     state["popup"].geometry(f"{popup_w}x{popup_h}+{root_x}+{root_y}")
 
