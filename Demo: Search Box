@@ -171,13 +171,22 @@ def show_autocomplete_results(state: dict, matches: list[str]) -> None:
             if 0 <= idx < len(state["matches"]):
                 apply_selected_suggestion(state, state["matches"][idx])
 
+        # Use ButtonRelease-1 so the click completes cleanly before focus shifts
+        listbox.bind("<ButtonRelease-1>", on_list_click)
+
+        state["popup"] = popup
+        state["listbox"] = listbox
+
     # Step 2: Clear old rows and insert the new matching suggestions
     # Populate items and size popup height cleanly
     listbox = state["listbox"]
     listbox.delete(0, tk.END)
-
     for item in matches:
         listbox.insert(tk.END, f"  {item}")  # Leading spaces act as left text padding
+
+    # Cap the visible list at 6 rows so long lists scroll instead of filling the screen
+    visible_rows = min(len(matches), 6)
+    listbox.configure(height=visible_rows)
 
     # Highlight the first suggestion by default so pressing Enter selects it immediately
     listbox.selection_clear(0, tk.END)
