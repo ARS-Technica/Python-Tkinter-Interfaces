@@ -112,19 +112,24 @@ def render_search_box(state: dict) -> None:
     )
 
     # 2. Clear ("X") button on the right side (only when real text is present)
-    badge_color = (
-        state["theme"]["clear_bg_hover"]
-        if state["clear_hovered"]
-        else state["theme"]["clear_bg_idle"]
-    )
-    draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=badge_color)
+    if state["show_clear"]:
+        cx = state["clear_cx"] * scale
+        cy = state["clear_cy"] * scale
+        r = state["clear_r"] * scale
 
-    
-    # Diagonal strokes forming the 'X'
-    x_stroke = max(2, int(1.5 * scale))
-    fg = state["theme"]["clear_fg"]
-    draw.line([(cx - offset, cy - offset), (cx + offset, cy + offset)], fill=fg, width=x_stroke)
-    draw.line([(cx - offset, cy + offset), (cx + offset, cy - offset)], fill=fg, width=x_stroke)
+        badge_color = (
+            state["theme"]["clear_bg_hover"]
+            if state["clear_hovered"]
+            else state["theme"]["clear_bg_idle"]
+        )
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=badge_color)
+
+        # Diagonal strokes forming the 'X'
+        offset = int(r * 0.42)
+        x_stroke = max(2, int(1.5 * scale))
+        fg = state["theme"]["clear_fg"]
+        draw.line([(cx - offset, cy - offset), (cx + offset, cy + offset)], fill=fg, width=x_stroke)
+        draw.line([(cx - offset, cy + offset), (cx + offset, cy - offset)], fill=fg, width=x_stroke)
 
     # 3. Downsample with Lanczos for smooth edges
     # Shrink back to actual widget dimensions with Lanczos anti-aliasing
