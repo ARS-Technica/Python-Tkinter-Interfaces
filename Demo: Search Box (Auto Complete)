@@ -463,6 +463,11 @@ def create_search_box(
     return canvas, state
 
 
+# CLEAR SEARCH BOX ------------------------------------------------------------
+def clear_search_text() -> None:
+    pass
+
+
 # APPLICATION CREATION --------------------------------------------------------
 def create_application() -> None:
     """
