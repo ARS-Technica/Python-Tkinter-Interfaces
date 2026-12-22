@@ -111,6 +111,14 @@ def render_search_box(state: dict) -> None:
         width=stroke_w,
     )
 
+    # 2. Clear ("X") button on the right side (only when real text is present)
+    # Diagonal strokes forming the 'X'
+    x_stroke = max(2, int(1.5 * scale))
+    fg = state["theme"]["clear_fg"]
+    draw.line([(cx - offset, cy - offset), (cx + offset, cy + offset)], fill=fg, width=x_stroke)
+    draw.line([(cx - offset, cy + offset), (cx + offset, cy - offset)], fill=fg, width=x_stroke)
+
+    # 3. Downsample with Lanczos for smooth edges
     # Shrink back to actual widget dimensions with Lanczos anti-aliasing
     smooth_img = img.resize((w, h), Image.Resampling.LANCZOS)
 
