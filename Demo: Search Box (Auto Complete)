@@ -101,6 +101,8 @@ def render_search_box(state: dict) -> None:
     # Create the high-resolution image buffer and draw the rounded pill
     img = Image.new("RGBA", (sw, sh), parent_bg)
     draw = ImageDraw.Draw(img)
+
+    # 1. Outer rounded search pill
     draw.rounded_rectangle(
         [inset, inset, sw - 1 - inset, sh - 1 - inset],
         radius=radius,
