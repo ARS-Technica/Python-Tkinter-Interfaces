@@ -465,7 +465,19 @@ def create_search_box(
 
 # CLEAR SEARCH BOX ------------------------------------------------------------
 def clear_search_text() -> None:
+    """
+    Erases all text inside the search box, hides the autocomplete popup,
+    hides the "X" button, and keeps focus inside the Entry for immediate retyping.
+    """
     pass
+
+
+def _on_canvas_hover() -> None:
+    """
+    Highlights the "X" badge and changes the cursor when hovered.
+    """
+    pass
+    
 
 
 # APPLICATION CREATION --------------------------------------------------------
