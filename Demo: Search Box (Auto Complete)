@@ -53,6 +53,9 @@ SEARCH_BOX_THEME = {
     "bg_field": "#252526",
     "border_idle": "#3C3C3C",
     "border_focus": "#0078D4",
+    "clear_bg_hover": "#525257", # For the clear button 
+    "clear_bg_idle": "#3A3A3D", # Ffor the clear button
+    "clear_fg": "#FFFFFF", # For the clear button
     "fg_text": "#FFFFFF",
     "fg_placeholder": "#8E8E93",
     "popup_bg": "#252526",
