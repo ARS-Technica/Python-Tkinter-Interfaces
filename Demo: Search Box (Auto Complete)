@@ -472,6 +472,13 @@ def clear_search_text() -> None:
     pass
 
 
+def _is_over_clear_btn() -> bool:
+    """
+    Returns True if (x, y) falls inside the circular "X" button bounds.
+    """
+    pass
+
+
 def _on_canvas_click() -> None:
     """
     Clears text if the "X" was clicked; otherwise focuses the Entry.
