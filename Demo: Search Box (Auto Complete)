@@ -449,6 +449,12 @@ def create_search_box(
         "listbox": None,
         "matches": [],
         "on_select": on_select,
+        "show_clear": False, # Display Clear Button in Search Box
+        # Add the clear-button geometry and flags:
+        "clear_hovered": False,
+        "clear_cx": width - 20,
+        "clear_cy": height // 2,
+        "clear_r": 9,
     }
 
     # Bind StringVar edits, focus shifts, keyboard navigation, and canvas clicks
@@ -474,7 +480,7 @@ def clear_search_text() -> None:
 
 def _is_over_clear_btn() -> bool:
     """
-    Returns True if (x, y) falls inside the circular "X" button bounds.
+    Returns True if (X, Y) falls inside the circular "X" button bounds.
     """
     pass
 
