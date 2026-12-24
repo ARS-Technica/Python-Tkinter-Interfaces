@@ -478,11 +478,20 @@ def create_search_box(
         "clear_r": 9,
 """
 
-def clear_search_text() -> None:
+def clear_search_text(state: dict) -> None:
     """
     Erases all text inside the search box, hides the autocomplete popup,
     hides the "X" button, and keeps focus inside the Entry for immediate retyping.
     """
+    state["suppress_trace"] = True
+    state["var"].set("")
+    state["suppress_trace"] = False
+
+    state["showing_placeholder"] = False
+    state["show_clear"] = False
+    state["clear_hovered"] = False
+    state["entry"].configure(fg=state["theme"]["fg_text"])
+    
     hide_autocomplete_popup(state)
     state["canvas"].configure(cursor="")
     render_search_box(state)
