@@ -1,0 +1,8 @@
+"""
+Demo: Search Box
+Created: December 05, 2026
+
+Description:
+A simple rounded search box for Tkinter applications.  This basic version 
+features an "X" inside the search box to clear the text. 
+"""
