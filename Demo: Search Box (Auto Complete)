@@ -517,13 +517,18 @@ def _on_canvas_click(event: tk.Event, state: dict) -> None:
     """
     if _is_over_clear_btn(event.x, event.y, state):
         clear_search_text(state)
+    else:
+        state["entry"].focus_set()
 
 
-def _on_canvas_hover() -> None:
+def _on_canvas_leave(state: dict) -> None:
     """
     Highlights the "X" badge and changes the cursor when hovered.
     """
-    pass
+    if state["clear_hovered"]:
+        state["clear_hovered"] = False
+        state["canvas"].configure(cursor="")
+        render_search_box(state)
 
 
 # APPLICATION CREATION --------------------------------------------------------
