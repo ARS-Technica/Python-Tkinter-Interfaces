@@ -521,6 +521,13 @@ def _on_canvas_click(event: tk.Event, state: dict) -> None:
         state["entry"].focus_set()
 
 
+def _on_canvas_hover() -> None:
+    """
+    Highlights the "X" badge and changes the cursor when hovered.
+    """
+    pass
+
+
 def _on_canvas_leave(state: dict) -> None:
     """
     Highlights the "X" badge and changes the cursor when hovered.
