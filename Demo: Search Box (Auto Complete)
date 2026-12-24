@@ -511,7 +511,7 @@ def _is_over_clear_btn() -> bool:
     return (dx * dx + dy * dy) <= (state["clear_r"]) ** 2 # Squared
 
 
-def _on_canvas_click() -> None:
+def _on_canvas_click(event: tk.Event, state: dict) -> None:
     """
     Clears text if the "X" was clicked; otherwise focuses the Entry.
     """
