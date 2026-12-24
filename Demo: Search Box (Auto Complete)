@@ -526,6 +526,11 @@ def _on_canvas_hover() -> None:
     Highlights the "X" badge and changes the cursor when hovered.
     """
     hovering = _is_over_clear_btn(event.x, event.y, state)
+    
+    if hovering != state["clear_hovered"]:
+        state["clear_hovered"] = hovering
+        state["canvas"].configure(cursor="hand2" if hovering else "")
+        render_search_box(state)
 
 
 def _on_canvas_leave(state: dict) -> None:
