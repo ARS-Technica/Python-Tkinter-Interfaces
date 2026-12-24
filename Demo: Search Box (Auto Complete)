@@ -483,7 +483,9 @@ def clear_search_text() -> None:
     Erases all text inside the search box, hides the autocomplete popup,
     hides the "X" button, and keeps focus inside the Entry for immediate retyping.
     """
-    pass
+    hide_autocomplete_popup(state)
+    state["canvas"].configure(cursor="")
+    render_search_box(state)
 
 
 def _is_over_clear_btn() -> bool:
