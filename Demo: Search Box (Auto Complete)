@@ -515,7 +515,8 @@ def _on_canvas_click() -> None:
     """
     Clears text if the "X" was clicked; otherwise focuses the Entry.
     """
-    pass
+    if _is_over_clear_btn(event.x, event.y, state):
+        clear_search_text(state)
 
 
 def _on_canvas_hover() -> None:
