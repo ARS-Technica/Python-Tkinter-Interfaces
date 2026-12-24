@@ -525,7 +525,7 @@ def _on_canvas_hover() -> None:
     """
     Highlights the "X" badge and changes the cursor when hovered.
     """
-    pass
+    hovering = _is_over_clear_btn(event.x, event.y, state)
 
 
 def _on_canvas_leave(state: dict) -> None:
