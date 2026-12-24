@@ -497,7 +497,7 @@ def clear_search_text(state: dict) -> None:
     render_search_box(state)
 
 
-def _is_over_clear_btn() -> bool:
+def _is_over_clear_btn(x: int, y: int, state: dict) -> bool:
     """
     Returns True if (X, Y) falls inside the circular "X" button bounds.
     """
