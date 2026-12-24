@@ -271,6 +271,15 @@ def _on_text_changed(state: dict) -> None:
     raw_text = state["var"].get()
     has_text = bool(raw_text)
 
+    # Only redraw the search box if visibility of the 'X' actually changed
+    if has_text != state["show_clear"]:
+        state["show_clear"] = has_text
+
+        if not has_text:
+            state["clear_hovered"] = False
+
+        render_search_box(state)
+
     query = state["var"].get().strip().lower()
 
     # If the user backspaced everything, hide the dropdown
