@@ -14,6 +14,16 @@ from PIL import Image, ImageDraw, ImageTk
 
 
 # PALETTE & CONFIGURATION -----------------------------------------------------
+SEARCH_BOX_THEME = {
+    "bg_field": "#252526",
+    "border_idle": "#3C3C3C",
+    "border_focus": "#0078D4",
+    "clear_bg_idle": "#3A3A3D",
+    "clear_bg_hover": "#525257",
+    "clear_fg": "#FFFFFF",
+    "fg_text": "#FFFFFF",
+    "fg_placeholder": "#8E8E93",
+}
 
 
 # RENDERING PIPELINE ----------------------------------------------------------
