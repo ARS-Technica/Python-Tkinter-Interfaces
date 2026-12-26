@@ -39,7 +39,8 @@ SEARCH_BOX_THEME = {
 
 
 # APPLICATION CREATION --------------------------------------------------------
-
+def create_application() -> None:
+    pass
 
 if __name__ == "__main__":
     create_application()
