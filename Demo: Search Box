@@ -6,3 +6,22 @@ Description:
 A simple rounded search box for Tkinter applications.  This basic version 
 features an "X" inside the search box to clear the text. 
 """
+
+
+
+# PALETTE & CONFIGURATION -----------------------------------------------------
+
+
+# RENDERING PIPELINE ----------------------------------------------------------
+
+
+# CLEAR & HIT-TESTING LOGIC ---------------------------------------------------
+
+
+# EVENT & KEYBOARD ROUTING ----------------------------------------------------
+
+
+# WIDGET FACTORY --------------------------------------------------------------
+
+
+# APPLICATION CREATION --------------------------------------------------------
