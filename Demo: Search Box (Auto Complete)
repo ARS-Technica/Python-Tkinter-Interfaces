@@ -167,7 +167,10 @@ def apply_selected_suggestion(state: dict, value: str) -> None:
     state["suppress_trace"] = True
     state["var"].set(value)
     state["suppress_trace"] = False
-
+    # Make sure the "X" becomes visible right after setting the selected value
+    state["show_clear"] = bool(value)
+    render_search_box(state)
+    
     # Close the dropdown list now that a selection has been made
     hide_autocomplete_results(state)
 
