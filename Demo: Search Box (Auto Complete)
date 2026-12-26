@@ -1,5 +1,5 @@
 """
-Demo: Search Box (Auto Complete)
+Demo: Search Box
 Created: December 06, 2026
 
 Description:
@@ -53,9 +53,9 @@ SEARCH_BOX_THEME = {
     "bg_field": "#252526",
     "border_idle": "#3C3C3C",
     "border_focus": "#0078D4",
-    "clear_bg_hover": "#525257", # For the clear button 
-    "clear_bg_idle": "#3A3A3D", # Ffor the clear button
-    "clear_fg": "#FFFFFF", # For the clear button
+    "clear_bg_hover": "#525257", # Addition for the clear button 
+    "clear_bg_idle": "#3A3A3D", # Addition for the clear button
+    "clear_fg": "#FFFFFF", # Addition for the clear button
     "fg_text": "#FFFFFF",
     "fg_placeholder": "#8E8E93",
     "popup_bg": "#252526",
@@ -170,7 +170,7 @@ def apply_selected_suggestion(state: dict, value: str) -> None:
     # Make sure the "X" becomes visible right after setting the selected value
     state["show_clear"] = bool(value)
     render_search_box(state)
-    
+
     # Close the dropdown list now that a selection has been made
     hide_autocomplete_results(state)
 
@@ -283,10 +283,10 @@ def _on_text_changed(state: dict) -> None:
 
         render_search_box(state)
 
-    query = state["var"].get().strip().lower()
+    query = state["var"].get().strip().lower() # Sanitize input
 
     # If the user backspaced everything, hide the dropdown
-    if not query:
+    if not query:                   # Make sure this isn't "if len(query) < 2:"
         hide_autocomplete_results(state)
         return
 
@@ -489,14 +489,6 @@ def create_search_box(
 
 
 # CLEAR SEARCH BOX ------------------------------------------------------------
-"""
-# Variables to Remember:
-        "clear_hovered": False,
-        "clear_cx": width - 20,
-        "clear_cy": height // 2,
-        "clear_r": 9,
-"""
-
 def clear_search_text(state: dict) -> None:
     """
     Erases all text inside the search box, hides the autocomplete popup,
@@ -510,15 +502,18 @@ def clear_search_text(state: dict) -> None:
     state["show_clear"] = False
     state["clear_hovered"] = False
     state["entry"].configure(fg=state["theme"]["fg_text"])
-    
+
     hide_autocomplete_popup(state)
     state["canvas"].configure(cursor="")
     render_search_box(state)
 
+    # Return cursor focus to the Entry so the user can type immediately
+    state["entry"].focus_set()
+
 
 def _is_over_clear_btn(x: int, y: int, state: dict) -> bool:
     """
-    Returns True if (X, Y) falls inside the circular "X" button bounds.
+    Returns True if (x, y) falls inside the circular "X" button bounds.
     """
     if not state["show_clear"]:
         return False
@@ -527,7 +522,7 @@ def _is_over_clear_btn(x: int, y: int, state: dict) -> bool:
     dy = y - state["clear_cy"]
 
     # Add a small 3px hit-target cushion for easier clicking
-    return (dx * dx + dy * dy) <= (state["clear_r"]) ** 2 # Squared
+    return (dx * dx + dy * dy) <= (state["clear_r"] + 3) ** 2
 
 
 def _on_canvas_click(event: tk.Event, state: dict) -> None:
@@ -540,12 +535,12 @@ def _on_canvas_click(event: tk.Event, state: dict) -> None:
         state["entry"].focus_set()
 
 
-def _on_canvas_hover() -> None:
+def _on_canvas_hover(event: tk.Event, state: dict) -> None:
     """
     Highlights the "X" badge and changes the cursor when hovered.
     """
     hovering = _is_over_clear_btn(event.x, event.y, state)
-    
+
     if hovering != state["clear_hovered"]:
         state["clear_hovered"] = hovering
         state["canvas"].configure(cursor="hand2" if hovering else "")
@@ -554,7 +549,7 @@ def _on_canvas_hover() -> None:
 
 def _on_canvas_leave(state: dict) -> None:
     """
-    Highlights the "X" badge and changes the cursor when hovered.
+    Clears the hover highlight when the mouse leaves the search box.
     """
     if state["clear_hovered"]:
         state["clear_hovered"] = False
