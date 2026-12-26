@@ -478,7 +478,10 @@ def create_search_box(
     entry.bind("<FocusIn>", lambda e: _on_focus_in(state))
     entry.bind("<FocusOut>", lambda e: _on_focus_out(state))
     entry.bind("<KeyPress>", lambda e: _on_key_navigate(e, state))
-    canvas.bind("<Button-1>", lambda e: entry.focus_set())
+
+    canvas.bind("<Button-1>", lambda e: _on_canvas_click(e, state))
+    canvas.bind("<Motion>", lambda e: _on_canvas_hover(e, state))
+    canvas.bind("<Leave>", lambda e: _on_canvas_leave(state))
 
     # Draw the initial idle state of the pill
     render_search_box(state)
