@@ -442,7 +442,8 @@ def create_search_box(
         borderwidth=0,
         highlightthickness=0,
     )
-    canvas.create_window(16, height // 2, window=entry, anchor="w", width=width - 32)
+    canvas.create_window(16, height // 2, window=entry, anchor="w", width=width - 52)
+    # Reserve space on the right side of the Entry for the "X" with a 52 px count
 
     # Centralized style dictionary passed to all rendering and event helpers
     state = {
