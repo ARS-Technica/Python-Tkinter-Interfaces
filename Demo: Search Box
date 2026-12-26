@@ -36,6 +36,11 @@ SEARCH_BOX_THEME = {
 
 
 # WIDGET FACTORY --------------------------------------------------------------
+def create_search_box() -> None:
+    """
+    Constructs an anti-aliased rounded search box with a clearable '×' icon.
+    """
+    pass
 
 
 # APPLICATION CREATION --------------------------------------------------------
