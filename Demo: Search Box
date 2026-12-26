@@ -1,10 +1,11 @@
 """
-Demo: Search Box
+Demo: Search Box (Simple)
 Created: December 05, 2026
 
 Description:
-A simple rounded search box for Tkinter applications.  This basic version 
-features an "X" inside the search box to clear the text. 
+A minimal, anti-aliased rounded search box for Tkinter applications.
+Features a supersampled circular 'X' clear button with hover feedback.
+Pressing Enter submits the keyword and displays it on screen.
 """
 
 import tkinter as tk
@@ -28,3 +29,8 @@ from PIL import Image, ImageDraw, ImageTk
 
 
 # APPLICATION CREATION --------------------------------------------------------
+
+
+if __name__ == "__main__":
+    create_application()
+
