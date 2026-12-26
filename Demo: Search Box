@@ -7,6 +7,9 @@ A simple rounded search box for Tkinter applications.  This basic version
 features an "X" inside the search box to clear the text. 
 """
 
+import tkinter as tk
+from typing import Callable, Optional
+from PIL import Image, ImageDraw, ImageTk
 
 
 # PALETTE & CONFIGURATION -----------------------------------------------------
