@@ -27,6 +27,12 @@ SEARCH_BOX_THEME = {
 
 
 # RENDERING PIPELINE ----------------------------------------------------------
+def render_search_box() -> None:
+    """
+    Draws the rounded pill background, focus border, and (when text is present)
+    the anti-aliased circular '×' clear button at 4x scale.
+    """
+    pass
 
 
 # CLEAR & HIT-TESTING LOGIC ---------------------------------------------------
