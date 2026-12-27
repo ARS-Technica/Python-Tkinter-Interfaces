@@ -57,6 +57,13 @@ def _on_canvas_click(event: tk.Event, state: dict) -> None:
     """
     pass
 
+
+def _on_canvas_motion(event: tk.Event, state: dict) -> None:
+    """
+    Highlights the '×' badge and changes the cursor when hovered.
+    """
+    pass
+
     
 # EVENT & KEYBOARD ROUTING ----------------------------------------------------
 def _on_focus_in(state: dict) -> None:
