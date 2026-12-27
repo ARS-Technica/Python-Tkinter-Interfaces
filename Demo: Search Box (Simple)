@@ -53,6 +53,12 @@ def _on_focus_out(state: dict) -> None:
     pass
 
 
+def _on_submit(event: tk.Event, state: dict) -> str:
+    """
+    Fires the on_submit callback when the user presses Enter.
+    """
+
+
 # WIDGET FACTORY --------------------------------------------------------------
 def create_search_box() -> None:
     """
