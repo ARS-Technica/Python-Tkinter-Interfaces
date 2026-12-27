@@ -44,6 +44,13 @@ def clear_search_text(state: dict) -> None:
     pass
 
 
+def _is_over_clear_btn(x: int, y: int, state: dict) -> bool:
+    """
+    Returns True if (x, y) falls inside the circular '×' button bounds.
+    """
+    pass
+
+
 # EVENT & KEYBOARD ROUTING ----------------------------------------------------
 def _on_focus_in(state: dict) -> None:
     """
