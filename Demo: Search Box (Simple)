@@ -36,6 +36,12 @@ def render_search_box() -> None:
 
 
 # CLEAR & HIT-TESTING LOGIC ---------------------------------------------------
+def clear_search_text(state: dict) -> None:
+    """
+    Erases all text inside the search pill, hides the '×' icon, triggers the
+    on_clear callback (if provided), and keeps focus inside the Entry.
+    """
+    pass
 
 
 # EVENT & KEYBOARD ROUTING ----------------------------------------------------
@@ -58,6 +64,7 @@ def _on_submit(event: tk.Event, state: dict) -> str:
     Fires the on_submit callback when the user presses Enter.
     """
     pass
+
 
 def _on_text_changed(state: dict) -> None:
     """
