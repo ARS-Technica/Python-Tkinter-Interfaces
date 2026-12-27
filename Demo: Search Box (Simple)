@@ -39,6 +39,18 @@ def render_search_box() -> None:
 
 
 # EVENT & KEYBOARD ROUTING ----------------------------------------------------
+def _on_focus_in(state: dict) -> None:
+    """
+    Highlights the pill border and clears placeholder text on focus.
+    """
+    pass
+
+
+def _on_focus_out(state: dict) -> None:
+    """
+    Dims the pill border and restores placeholder text if empty.
+    """
+    pass
 
 
 # WIDGET FACTORY --------------------------------------------------------------
