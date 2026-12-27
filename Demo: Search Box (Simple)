@@ -51,6 +51,13 @@ def _is_over_clear_btn(x: int, y: int, state: dict) -> bool:
     pass
 
 
+def _on_canvas_click(event: tk.Event, state: dict) -> None:
+    """
+    Clears text if the '×' was clicked; otherwise focuses the Entry.
+    """
+    pass
+
+    
 # EVENT & KEYBOARD ROUTING ----------------------------------------------------
 def _on_focus_in(state: dict) -> None:
     """
