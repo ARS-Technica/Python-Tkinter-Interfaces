@@ -58,6 +58,12 @@ def _on_canvas_click(event: tk.Event, state: dict) -> None:
     pass
 
 
+def _on_canvas_leave(state: dict) -> None:
+    """
+    Clears the hover highlight when the mouse leaves the search pill.
+    """
+
+
 def _on_canvas_motion(event: tk.Event, state: dict) -> None:
     """
     Highlights the '×' badge and changes the cursor when hovered.
