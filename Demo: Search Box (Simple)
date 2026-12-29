@@ -115,6 +115,13 @@ def create_search_box() -> None:
 
 # APPLICATION CREATION --------------------------------------------------------
 def create_application() -> None:
+    import ctypes
+
+    try:
+        ctypes.windll.shcore.SetProcessDpiAwareness(2)
+    except Exception:
+        pass
+
     root = tk.Tk()
     root.title("Demo: Search Box (Simple)")
     root.geometry("520x280")
