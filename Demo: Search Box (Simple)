@@ -154,7 +154,13 @@ def _on_text_changed(state: dict) -> None:
     """
     Shows or hides the '×' button automatically whenever text changes.
     """
-    pass
+    has_text = bool(state["var"].get())
+
+    if has_text != state["show_clear"]:
+        state["show_clear"] = has_text
+        if not has_text:
+            state["clear_hovered"] = False
+        render_search_box(state)
     
 
 # WIDGET FACTORY --------------------------------------------------------------
