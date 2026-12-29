@@ -32,6 +32,11 @@ def render_search_box() -> None:
     Draws the rounded pill background, focus border, and (when text is present)
     the anti-aliased circular '×' clear button at 4x scale.
     """
+    # 1. Outer rounded search pill
+
+    # 2. Clear ('×') button on the right side (only when real text is present)
+
+    # 3. Downsample with Lanczos for smooth edges
     pass
 
 
@@ -112,6 +117,8 @@ def create_search_box() -> None:
 def create_application() -> None:
     pass
 
+
+# LAUNCH APPLICATION ----------------------------------------------------------
 if __name__ == "__main__":
     create_application()
 
