@@ -47,7 +47,17 @@ def render_search_box() -> None:
     inset = stroke_w // 2
     radius = (sh - stroke_w) // 2
 
+    img = Image.new("RGBA", (sw, sh), parent_bg)
+    draw = ImageDraw.Draw(img)
+
     # 1. Outer rounded search pill
+    draw.rounded_rectangle(
+        [inset, inset, sw - 1 - inset, sh - 1 - inset],
+        radius=radius,
+        fill=state["theme"]["bg_field"],
+        outline=border_color,
+        width=stroke_w,
+    )
 
     # 2. Clear ('×') button on the right side (only when real text is present)
 
