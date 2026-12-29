@@ -62,7 +62,9 @@ def render_search_box() -> None:
     # 2. Clear ('×') button on the right side (only when real text is present)
 
     # 3. Downsample with Lanczos for smooth edges
-    pass
+    smooth_img = img.resize((w, h), Image.Resampling.LANCZOS)
+    state["img_ref"] = ImageTk.PhotoImage(smooth_img)
+    canvas.itemconfig(state["bg_img_id"], image=state["img_ref"])
 
 
 # CLEAR & HIT-TESTING LOGIC ---------------------------------------------------
