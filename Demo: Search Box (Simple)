@@ -27,10 +27,10 @@ SEARCH_BOX_THEME = {
 
 
 # RENDERING PIPELINE ----------------------------------------------------------
-def render_search_box() -> None:
+def render_search_box(state: dict) -> None:
     """
     Draws the rounded pill background, focus border, and (when text is present)
-    the anti-aliased circular '×' clear button at 4x scale.
+    the anti-aliased circular 'X' clear button at 4x scale.
     """
     canvas: tk.Canvas = state["canvas"]
     parent_bg = canvas.cget("bg")
