@@ -129,6 +129,29 @@ def create_application() -> None:
     )
     lbl_prompt.pack(pady=(50, 16))
 
+    lbl_result = tk.Label(
+        root,
+        text="",
+        font=("Segoe UI", 11, "bold"),
+        bg="#1E1E1E",
+        fg="#4CC2FF",
+    )
+
+    def handle_submit(keyword: str) -> None:
+        lbl_result.configure(text=f"Search keyword: {keyword}")
+
+    def handle_clear() -> None:
+        lbl_result.configure(text="")
+
+    search_box, _ = create_search_box(
+        root,
+        placeholder="Search...",
+        on_submit=handle_submit,
+        on_clear=handle_clear,
+    )
+    search_box.pack()
+    lbl_result.pack(pady=(20, 0))
+
     root.mainloop()
 
 
