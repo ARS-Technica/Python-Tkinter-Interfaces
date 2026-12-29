@@ -115,7 +115,21 @@ def create_search_box() -> None:
 
 # APPLICATION CREATION --------------------------------------------------------
 def create_application() -> None:
-    pass
+    root = tk.Tk()
+    root.title("Demo: Search Box (Simple)")
+    root.geometry("520x280")
+    root.configure(bg="#1E1E1E")
+
+    lbl_prompt = tk.Label(
+        root,
+        text="Type a search keyword and press Enter:",
+        font=("Segoe UI", 10),
+        bg="#1E1E1E",
+        fg="#CCCCCC",
+    )
+    lbl_prompt.pack(pady=(50, 16))
+
+    root.mainloop()
 
 
 # LAUNCH APPLICATION ----------------------------------------------------------
