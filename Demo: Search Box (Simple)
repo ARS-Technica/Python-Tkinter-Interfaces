@@ -103,9 +103,16 @@ def clear_search_text(state: dict) -> None:
 
 def _is_over_clear_btn(x: int, y: int, state: dict) -> bool:
     """
-    Returns True if (x, y) falls inside the circular '×' button bounds.
+    Returns True if (x, y) falls inside the circular 'X' button bounds.
     """
-    pass
+    if not state["show_clear"]:
+        return False
+
+    dx = x - state["clear_cx"]
+    dy = y - state["clear_cy"]
+
+    # 3px cushion makes clicking the icon feel forgiving
+    return (dx * dx + dy * dy) <= (state["clear_r"] + 3) ** 2
 
 
 def _on_canvas_click(event: tk.Event, state: dict) -> None:
