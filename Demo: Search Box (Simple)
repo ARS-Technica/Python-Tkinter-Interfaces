@@ -119,7 +119,10 @@ def _on_canvas_click(event: tk.Event, state: dict) -> None:
     """
     Clears text if the '×' was clicked; otherwise focuses the Entry.
     """
-    pass
+    if _is_over_clear_btn(event.x, event.y, state):
+        clear_search_text(state)
+    else:
+        state["entry"].focus_set()
 
 
 def _on_canvas_leave(state: dict) -> None:
