@@ -199,7 +199,20 @@ def create_search_box() -> None:
     )
     bg_img_id = canvas.create_image(0, 0, anchor="nw")
 
-
+    var = tk.StringVar(value=placeholder)
+    entry = tk.Entry(
+        canvas,
+        textvariable=var,
+        bg=SEARCH_BOX_THEME["bg_field"],
+        fg=SEARCH_BOX_THEME["fg_placeholder"],
+        insertbackground="#FFFFFF",
+        font=("Segoe UI", 10),
+        relief="flat",
+        borderwidth=0,
+        highlightthickness=0,
+    )
+    # Reserve 52px horizontally so typed text never runs under the '×' icon
+    canvas.create_window(16, height // 2, window=entry, anchor="w", width=width - 52)
 
     return canvas
 
