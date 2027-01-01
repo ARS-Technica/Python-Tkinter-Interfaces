@@ -222,6 +222,29 @@ def create_search_box(
     # Reserve 52px horizontally so typed text never runs under the '×' icon
     canvas.create_window(16, height // 2, window=entry, anchor="w", width=width - 52)
 
+    state = {
+        "canvas": canvas,
+        "bg_img_id": bg_img_id,
+        "img_ref": None,
+        "entry": entry,
+        "var": var,
+        "w": width,
+        "h": height,
+        "scale": scale,
+        "theme": SEARCH_BOX_THEME,
+        "placeholder": placeholder,
+        "showing_placeholder": True,
+        "is_focused": False,
+        "suppress_trace": False,
+        "show_clear": False,
+        "clear_hovered": False,
+        "clear_cx": width - 20,
+        "clear_cy": height // 2,
+        "clear_r": 9,
+        "on_submit": on_submit,
+        "on_clear": on_clear,
+    }
+
     var.trace_add("write", lambda *_: _on_text_changed(state))
     entry.bind("<FocusIn>", lambda e: _on_focus_in(state))
     entry.bind("<FocusOut>", lambda e: _on_focus_out(state))
