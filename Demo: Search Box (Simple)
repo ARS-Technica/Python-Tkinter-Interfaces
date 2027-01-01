@@ -222,6 +222,15 @@ def create_search_box(
     # Reserve 52px horizontally so typed text never runs under the '×' icon
     canvas.create_window(16, height // 2, window=entry, anchor="w", width=width - 52)
 
+    var.trace_add("write", lambda *_: _on_text_changed(state))
+    entry.bind("<FocusIn>", lambda e: _on_focus_in(state))
+    entry.bind("<FocusOut>", lambda e: _on_focus_out(state))
+    entry.bind("<Return>", lambda e: _on_submit(e, state))
+
+    canvas.bind("<Button-1>", lambda e: _on_canvas_click(e, state))
+    canvas.bind("<Motion>", lambda e: _on_canvas_motion(e, state))
+    canvas.bind("<Leave>", lambda e: _on_canvas_leave(state))
+
     render_search_box(state)
     return canvas
 
