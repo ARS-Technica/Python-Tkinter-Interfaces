@@ -185,7 +185,15 @@ def _on_text_changed(state: dict) -> None:
     
 
 # WIDGET FACTORY --------------------------------------------------------------
-def create_search_box() -> None:
+def create_search_box(
+    parent: tk.Misc,
+    placeholder: str = "Search...",
+    width: int = 340,
+    height: int = 38,
+    scale: int = 4,
+    on_submit: Optional[Callable[[str], None]] = None,
+    on_clear: Optional[Callable[[], None]] = None,
+) -> tuple[tk.Canvas, dict]:
     """
     Constructs an anti-aliased rounded search box with a clearable '×' icon.
     """
