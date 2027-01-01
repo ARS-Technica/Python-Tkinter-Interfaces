@@ -197,6 +197,11 @@ def create_search_box(
     """
     Constructs an anti-aliased rounded search box with a clearable '×' icon.
     """
+    try:
+        parent_bg = parent.cget("bg")
+    except Exception:
+        parent_bg = "#1E1E1E"
+
     canvas = tk.Canvas(
         parent,
         width=width,
@@ -255,7 +260,7 @@ def create_search_box(
     canvas.bind("<Leave>", lambda e: _on_canvas_leave(state))
 
     render_search_box(state)
-    return canvas
+    return canvas, state
 
 
 # APPLICATION CREATION --------------------------------------------------------
