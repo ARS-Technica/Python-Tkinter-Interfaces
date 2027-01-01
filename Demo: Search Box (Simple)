@@ -200,6 +200,10 @@ def create_search_box() -> None:
     bg_img_id = canvas.create_image(0, 0, anchor="nw")
 
 
+
+    return canvas
+
+
 # APPLICATION CREATION --------------------------------------------------------
 def create_application() -> None:
     import ctypes
