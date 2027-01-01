@@ -214,6 +214,7 @@ def create_search_box() -> None:
     # Reserve 52px horizontally so typed text never runs under the '×' icon
     canvas.create_window(16, height // 2, window=entry, anchor="w", width=width - 52)
 
+    render_search_box(state)
     return canvas
 
 
