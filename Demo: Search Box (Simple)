@@ -98,6 +98,9 @@ def clear_search_text(state: dict) -> None:
     Erases all text inside the search box, hide the 'X' icon, triggers the
     on_clear callback (if provided), and keeps focus inside the Entry.
     """
+    state["canvas"].configure(cursor="")
+    render_search_box(state)
+    
     if state["on_clear"]:
         state["on_clear"]()
 
