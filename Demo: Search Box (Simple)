@@ -159,7 +159,18 @@ def _on_focus_out(state: dict) -> None:
     """
     Dims the pill border and restores placeholder text if empty.
     """
-    pass
+    state["is_focused"] = False
+    render_search_box(state)
+
+    if not state["var"].get().strip():
+        state["suppress_trace"] = True
+        state["var"].set(state["placeholder"])
+        state["suppress_trace"] = False
+        state["showing_placeholder"] = True
+        state["show_clear"] = False
+        state["clear_hovered"] = False
+        state["entry"].configure(fg=state["theme"]["fg_placeholder"])
+        render_search_box(state)
 
 
 def _on_submit(event: tk.Event, state: dict) -> str:
