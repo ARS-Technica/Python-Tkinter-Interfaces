@@ -132,7 +132,7 @@ def _is_over_clear_btn(x: int, y: int, state: dict) -> bool:
 
 def _on_canvas_click(event: tk.Event, state: dict) -> None:
     """
-    Clears text if the '×' was clicked; otherwise focuses the Entry.
+    Clears text if the 'X' was clicked; otherwise focuses the Entry.
     """
     if _is_over_clear_btn(event.x, event.y, state):
         clear_search_text(state)
@@ -163,6 +163,33 @@ def _on_canvas_motion(event: tk.Event, state: dict) -> None:
 
 
 # EVENT & KEYBOARD ROUTING ----------------------------------------------------
+def _on_text_changed(state: dict) -> None:
+    """
+    Shows or hides the 'X' button automatically whenever text changes.
+    """
+    if state["suppress_trace"] or state["showing_placeholder"]:
+        return
+
+    has_text = bool(state["var"].get())
+
+    if has_text != state["show_clear"]:
+        state["show_clear"] = has_text
+        if not has_text:
+            state["clear_hovered"] = False
+        render_search_box(state)
+
+
+def _on_submit(event: tk.Event, state: dict) -> str:
+    """
+    Fires the on_submit callback when the user presses Enter.
+    """
+    if not state["showing_placeholder"]:
+        value = state["var"].get().strip()
+        if value and state["on_submit"]:
+            state["on_submit"](value)
+    return "break"
+
+
 def _on_focus_in(state: dict) -> None:
     """
     Highlights the pill border and clears placeholder text on focus.
@@ -180,7 +207,7 @@ def _on_focus_in(state: dict) -> None:
 
 def _on_focus_out(state: dict) -> None:
     """
-    Dims the pill border and restores placeholder text if empty.
+    Dims the search box and restores placeholder text if empty.
     """
     state["is_focused"] = False
     render_search_box(state)
@@ -195,32 +222,6 @@ def _on_focus_out(state: dict) -> None:
         state["entry"].configure(fg=state["theme"]["fg_placeholder"])
         render_search_box(state)
 
-
-def _on_submit(event: tk.Event, state: dict) -> str:
-    """
-    Fires the on_submit callback when the user presses Enter.
-    """
-    if not state["showing_placeholder"]:
-        value = state["var"].get().strip()
-        if value and state["on_submit"]:
-            state["on_submit"](value)
-    return "break"
-
-
-def _on_text_changed(state: dict) -> None:
-    """
-    Shows or hides the '×' button automatically whenever text changes.
-    """
-    has_text = bool(state["var"].get())
-
-    if has_text != state["show_clear"]:
-        state["show_clear"] = has_text
-
-        if not has_text:
-            state["clear_hovered"] = False
-
-        render_search_box(state)
-    
 
 # WIDGET FACTORY --------------------------------------------------------------
 def create_search_box(
