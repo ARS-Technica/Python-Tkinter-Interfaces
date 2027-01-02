@@ -95,12 +95,21 @@ def render_search_box(state: dict) -> None:
 # CLEAR & HIT-TESTING LOGIC ---------------------------------------------------
 def clear_search_text(state: dict) -> None:
     """
-    Erases all text inside the search box, hide the 'X' icon, triggers the
+    Erases all text inside the search pill, hides the '×' icon, triggers the
     on_clear callback (if provided), and keeps focus inside the Entry.
     """
+    state["suppress_trace"] = True
+    state["var"].set("")
+    state["suppress_trace"] = False
+
+    state["showing_placeholder"] = False
+    state["show_clear"] = False
+    state["clear_hovered"] = False
+    state["entry"].configure(fg=state["theme"]["fg_text"])
+
     state["canvas"].configure(cursor="")
     render_search_box(state)
-    
+
     if state["on_clear"]:
         state["on_clear"]()
 
